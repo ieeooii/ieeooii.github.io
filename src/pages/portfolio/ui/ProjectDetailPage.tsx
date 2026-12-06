@@ -4,6 +4,7 @@ import rehypeRaw from 'rehype-raw'
 import { useParams, useLocation } from 'wouter'
 import { getProjects } from '../data/projects'
 import { useLanguage } from '../../../shared/i18n'
+import { MermaidDiagram } from '../../../shared/ui/MermaidDiagram'
 import * as s from './portfolio.css'
 
 export const ProjectDetailPage = () => {
@@ -46,6 +47,15 @@ export const ProjectDetailPage = () => {
                   (c) => (c.type === 'element' && c.tagName === 'img') || (c.type === 'text' && c.value.trim() === ''),
                 )
                 return onlyImages ? <>{children}</> : <p {...props}>{children}</p>
+              },
+              pre: ({ node, children, ...props }) => {
+                const code = node?.children[0]
+                const classes = code?.type === 'element' ? code.properties.className : undefined
+                if (code?.type === 'element' && Array.isArray(classes) && classes.includes('language-mermaid')) {
+                  const text = code.children.map((c) => (c.type === 'text' ? c.value : '')).join('')
+                  return <MermaidDiagram chart={text.trim()} />
+                }
+                return <pre {...props}>{children}</pre>
               },
               img: ({ src, alt }) => (
                 <figure className={s.figure}>

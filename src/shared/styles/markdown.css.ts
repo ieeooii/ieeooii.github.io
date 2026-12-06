@@ -133,6 +133,30 @@ globalStyle(`${markdownBody} pre code`, {
   fontFamily: 'inherit',
 })
 
+globalStyle(`${markdownBody} .mermaid-diagram`, {
+  display: 'flex',
+  justifyContent: 'center',
+  overflowX: 'auto',
+  margin: `${vars.space[4]} 0 ${vars.space[6]}`,
+  padding: vars.space[4],
+  border: `1px solid ${vars.color.gray[200]}`,
+  borderRadius: vars.radii.lg,
+  // mermaid sizes nodes by measuring text under <body>; match body metrics so labels aren't clipped.
+  fontSize: '16px',
+  lineHeight: vars.lineHeight.normal,
+})
+
+// Node labels are wrapped in <p>; don't let the article paragraph styles stretch them.
+globalStyle(`${markdownBody} .mermaid-diagram p`, {
+  lineHeight: 'inherit',
+  margin: 0,
+})
+
+globalStyle(`${markdownBody} .mermaid-diagram svg`, {
+  maxWidth: '100%',
+  height: 'auto',
+})
+
 globalStyle(`${markdownBody} code`, {
   backgroundColor: vars.color.gray[200],
   color: vars.color.dark,
