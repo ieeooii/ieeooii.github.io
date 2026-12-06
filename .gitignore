@@ -29,3 +29,5 @@ prompts.txt
 
 # Claude
 .claude/
+# Playwright MCP logs
+.playwright-mcp/
