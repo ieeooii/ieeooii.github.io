@@ -3,7 +3,7 @@ thumbnail: /images/projects/202007-trash-setting.webp
 gradient: linear-gradient(135deg, #e8e8e8, #c8c8c8)
 ---
 
-# Trash — Deleted Item Restore Feature React Migration
+# Trash - Deleted Item Restore Feature React Migration
 
 | Field | Details |
 |-------|---------|
@@ -35,12 +35,12 @@ The Trash tab in Company Settings, where administrators can view deleted content
 - **Solve**: Managed current page, total count, and other page info along with selected items as MobX `@observable`. On page navigation, list re-fetch and selection state reset are executed together to prevent cross-page selection contamination. Items with conversion error status are treated as row-level non-selectable conditions to block invalid restore requests at the source. The restore button is `disabled` when no items are selected.
 - **Result**: Safe bulk restore operation without cross-page selection contamination; selection of non-restorable items prevented.
 
-### Initial Bundle Optimization via next/dynamic Lazy Loading
+### Modal State Management via a Single Reset Action and next/dynamic Lazy Loading
 
 - **Problem**: The restore flow has five possible states: loading, restore in progress, no selection, API error, and complete. Each state requires a different modal, and all related state must be reset when closing a modal. Handling state reset individually for each case makes omissions likely.
-- **Solve**: Declared all five UI states (loading, restore in progress, no selection, error, complete) as MobX `@observable`, resettable via a single reset action. Completion and warning modals are lazy-loaded via `next/dynamic` to exclude them from the initial bundle — since error and completion states are infrequent cases.
+- **Solve**: Declared all five UI states (loading, restore in progress, no selection, error, complete) as MobX `@observable`, resettable via a single reset action. Completion and warning modals are lazy-loaded via `next/dynamic` to exclude them from the initial bundle - since error and completion states are infrequent cases.
 - **Result**: Consistent state reset via a single action call from all entry points; initial bundle made lighter.
 
 ## Retrospective
 
-The Trash feature looks simple, but "how cleanly to clean up state after restore completion" determines UX quality. The table handle ref pattern seems contrary to React's declarative paradigm, but it is a useful escape hatch when selection reset for a component that manages its own internal state (like a table) must be triggered externally. This taught me that the design system component must expose an appropriate imperative API via `useImperativeHandle` for such control to be possible — meaning **when designing a component, you must also consider in advance "what external commands might be needed."**
+The Trash feature looks simple, but "how cleanly to clean up state after restore completion" determines UX quality. The table handle ref pattern seems contrary to React's declarative paradigm, but it is a useful escape hatch when selection reset for a component that manages its own internal state (like a table) must be triggered externally. This taught me that the design system component must expose an appropriate imperative API via `useImperativeHandle` for such control to be possible - meaning **when designing a component, you must also consider in advance "what external commands might be needed."**

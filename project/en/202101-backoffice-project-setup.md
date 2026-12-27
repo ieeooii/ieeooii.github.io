@@ -17,7 +17,7 @@ gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 
 ## Overview
 
-Participated from the ground up in the internal admin backoffice project that operates the CLO-SET SaaS service, responsible for directory structure design, GitHub collaboration workflow setup, and tech stack standardization. The goal — even before feature development — was to create a structure where "multiple team members can develop in parallel across domains without conflicts and with extensibility." This became the foundation for developing numerous domains including Groups, Member, and Marketplace over the subsequent four years.
+Participated from the ground up in the internal admin backoffice project that operates the CLO-SET SaaS service, responsible for directory structure design, GitHub collaboration workflow setup, and tech stack standardization. The goal - even before feature development - was to create a structure where "multiple team members can develop in parallel across domains without conflicts and with extensibility." This became the foundation for developing numerous domains including Groups, Member, and Marketplace over the subsequent four years.
 
 ## Key Implementations
 
@@ -30,8 +30,8 @@ Participated from the ground up in the internal admin backoffice project that op
 ### Minimizing State Management Boilerplate via Saga·RTK Query Mix by Complexity
 
 - **Problem**: Admin systems have complex async flows (auth → token refresh → API retry) coexisting with simple CRUD API calls. Using Redux-Saga alone requires writing action, saga, and reducer boilerplate even for simple API calls.
-- **Solve**: Adopted a hybrid structure — complex async sequences handled by Redux-Saga, domains requiring simple API caching handled by RTK Query. Redux DevTools activated in development environment only.
-- **Result**: Flexible structure enabling Saga vs. RTK Query selection based on domain complexity.
+- **Solve**: Adopted a hybrid structure - complex async sequences handled by Redux-Saga, domains requiring simple API caching handled by RTK Query. Redux DevTools activated in development environment only.
+- **Result**: Flexible structure for choosing between Saga and RTK Query based on domain complexity.
 
 ### Centralizing JWT Auth·snake↔camel Conversion via Axios Interceptors
 
@@ -53,4 +53,4 @@ Participated from the ground up in the internal admin backoffice project that op
 
 ## Retrospective / Lessons Learned
 
-Investing in "a structure that won't break even as the team grows" rather than "code that works right now" provided tangible benefits in scaling the project over four years. In particular, establishing the domain-based directory convention early meant almost no discussion cost of "where to create the file" each time a new domain was added. On the other hand, maintaining the Webpack 4-based custom build scripts became a burden during version upgrades — had we designed with Next.js or Vite from the start, the build maintenance cost could have been reduced.
+Investing in "a structure that won't break even as the team grows" rather than "code that works right now" provided tangible benefits in scaling the project over four years. In particular, establishing the domain-based directory convention early meant almost no discussion cost of "where to create the file" each time a new domain was added. On the other hand, maintaining the Webpack 4-based custom build scripts became a burden during version upgrades - had we designed with Next.js or Vite from the start, the build maintenance cost could have been reduced.

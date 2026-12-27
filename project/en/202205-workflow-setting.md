@@ -17,14 +17,14 @@ gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 
 ## Overview
 
-An Admin settings page where fashion brand managers can create, edit, delete, and reorder workflow statuses (Draft / In Review / Approved, etc.). I first designed a shared draggable Setting component layer and had each domain build on top of it.
+An Admin settings page where fashion brand managers can create, edit, delete, and reorder workflow statuses (Draft / In Review / Approved, etc.). I first designed a shared draggable Setting component layer and had each domain reuse it.
 
 ![Workflow Settings](/images/projects/202008-content-filter-workflow.webp)
 
 ## Key Implementations
 
 ### Reusable Drag-and-Drop Setting Component
-- **Problem**: Building a sortable list UI from scratch for each settings domain would cause code duplication and require repeated implementation each time a similar settings pattern was added. `react-beautiful-dnd` was mainstream at the time but had compatibility issues with React Strict Mode, and integration with the design system's drag handle icon was also needed.
+- **Problem**: Building a sortable list UI from scratch for each settings domain would cause code duplication and require repeated implementation each time a similar settings pattern was added. `react-beautiful-dnd` was widely used at the time but had compatibility issues with React Strict Mode, and integration with the design system's drag handle icon was also needed.
 - **Solve**: Designed a full list container and individual item as independent components. Each domain component only injects data into this layer. Added a drag handle icon to the design system for consistent interaction.
 - **Result**: The shared component validated in Workflow settings established a structure immediately reusable when additional settings domains were added later.
 
@@ -41,4 +41,4 @@ An Admin settings page where fashion brand managers can create, edit, delete, an
 
 ## Retrospective / Lessons Learned
 
-Admin settings pages carry the misconception of being technically simple, but in practice there were more edge cases than expected — input validation, state resets, order change API synchronization, etc. Designing the shared component first meant that when Customer Type settings were added, the layout code was almost entirely reusable. This project reinforced the lesson: when you see a repeating pattern, abstract it before the third usage site appears.
+Admin settings pages carry the misconception of being technically simple, but in practice there were more edge cases than expected - input validation, state resets, order change API synchronization, etc. Designing the shared component first meant that when Customer Type settings were added, the layout code was almost entirely reusable. This project reinforced the lesson: when you see a repeating pattern, abstract it before the third usage site appears.

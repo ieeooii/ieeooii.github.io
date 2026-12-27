@@ -57,7 +57,7 @@ const handleToggle = (option: ToggleOption): void => {
 
 ---
 
-### Company Name Change — Real-Time Validation
+### Company Name Change - Real-Time Validation
 
 - **Problem**: When special or prohibited characters are included in the company name input and sent to the server, the backend returns an error. From the user's perspective, receiving real-time feedback during input is better UX than getting a failure message after pressing the save button.
 - **Solve**: Real-time validation of input values using a validation utility function. When invalid, a `helpMessage` is passed to the input component to display an inline error message. API calls are blocked if the value is invalid at `onBlur`. Character limits are managed as shared constants and applied uniformly via `maxLength`. Store actions also have early returns when the value is empty or identical to the existing value, blocking unnecessary API calls.
@@ -72,7 +72,7 @@ const handleToggle = (option: ToggleOption): void => {
 - **Result**: Double confirmation flow for destructive actions; modal state conflict prevention.
 
 ```typescript
-// Manage open modal as a single enum value — two modals cannot be open simultaneously
+// Manage open modal as a single enum value - two modals cannot be open simultaneously
 enum ActiveModal { CONFIRM, DELETE, ERROR }
 
 const [activeModal, setActiveModal] = useState<ActiveModal>();

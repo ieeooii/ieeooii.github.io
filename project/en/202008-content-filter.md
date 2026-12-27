@@ -17,7 +17,7 @@ gradient: linear-gradient(135deg, #f1f5f9, #e2e8f0)
 
 ## Overview
 
-A filter system for the 3D clothing content list page that combines content type, workflow, category, search scope, sorting, and other filters to find desired content. **URL query parameters are used as the single source of truth (SSoT)**, serializing filter state into the URL so that sharing a page reproduces the same filter state. State is distributed across three layers — URL / LocalStorage / Cookie — each according to its purpose, with MobX store managing them centrally. After the initial implementation, features such as category AND/OR logical operators, colorway view mode, and workflow V3 API migration were incrementally added.
+A filter system for the 3D clothing content list page that combines content type, workflow, category, search scope, sorting, and other filters to find desired content. **URL query parameters are used as the single source of truth (SSoT)**, serializing filter state into the URL so that sharing a page reproduces the same filter state. State is distributed across three layers - URL / LocalStorage / Cookie - each according to its purpose, with MobX store managing them centrally. After the initial implementation, features such as category AND/OR logical operators, colorway view mode, and workflow V3 API migration were incrementally added.
 
 <div class="img-row-1">
 
@@ -37,9 +37,9 @@ A filter system for the 3D clothing content list page that combines content type
 
 - **Problem**: Persistence requirements differed per filter state. Category, workflow, and keyword are session-level state adequately stored in the URL, but sort method and direction are user-preferred values that should persist across sessions. View mode (content-level / colorway-level) is a per-user UI preference that should be retained even longer-term.
 - **Solve**: Separated storage layers by filter characteristic:
-  - **URL query parameters**: Search conditions (category, workflow, keyword, etc.) — shareable, history-trackable
-  - **LocalStorage**: Sort method/direction preferences — persisted even after tab close, shared across all sessions in the same browser
-  - **Cookie**: View mode (content / colorway), viewer mode (2D / 3D) — long-term retention, virtually permanent
+  - **URL query parameters**: Search conditions (category, workflow, keyword, etc.) - shareable, history-trackable
+  - **LocalStorage**: Sort method/direction preferences - persisted even after tab close, shared across all sessions in the same browser
+  - **Cookie**: View mode (content / colorway), viewer mode (2D / 3D) - long-term retention, virtually permanent
 - **Result**: Each filter state placed in the appropriate storage layer; user experience remains consistent across page navigation, refresh, and session restart.
 
 ### Category AND/OR Operator Toggle for Complex Filtering (2022.03)
@@ -56,7 +56,7 @@ A filter system for the 3D clothing content list page that combines content type
 
 ### Deleted Workflow Filter List Display Bug Fix
 
-- **Problem**: Deleted workflow states continued to appear in the filter list. Selecting a deleted workflow returned empty results with no content, leaving users unable to understand the cause.
+- **Problem**: Workflows deleted in workflow settings continued to appear in the filter list. Selecting a deleted workflow returned empty results with no content, leaving users unable to understand the cause.
 - **Solve**: Extracted a utility function that filters by the deletion flag to keep only valid items before rendering the workflow list. Applied at the point of setting the list in the store to completely block deleted items from appearing in the UI.
 - **Result**: Only valid workflows displayed in the filter list; confusion from selecting deleted items eliminated.
 
@@ -74,4 +74,4 @@ A filter system for the 3D clothing content list page that combines content type
 
 ## Retrospective / Lessons Learned
 
-The most critical decision in filter system design was **"using the URL as the single source of truth."** Placing filter state in the URL makes sharing, history tracking, and refresh restoration all naturally work — but requires a serialization/deserialization layer that updates the URL on every state change and restores state on URL changes. Judging that the UX benefits justified this complexity, shallow routing resolved the performance concern. This work also taught me through hands-on practice that state like sort method and view mode that represents "personal user preference" is better suited for LocalStorage/Cookie rather than the URL.
+The most critical decision in filter system design was **"using the URL as the single source of truth."** Placing filter state in the URL makes sharing, history tracking, and refresh restoration all naturally work - but requires a serialization/deserialization layer that updates the URL on every state change and restores state on URL changes. Judging that the UX benefits justified this complexity, shallow routing resolved the performance concern. This work also taught me through hands-on practice that state like sort method and view mode that represents "personal user preference" is better suited for LocalStorage/Cookie rather than the URL.

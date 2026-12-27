@@ -31,11 +31,11 @@ A mobile-dedicated viewer page for 3D garments on the main page. Provides basic 
 
 ### Initial Canvas Size Bug Fix and Loading Progress Visualization
 - **Problem**: When loading a 3D file for the first time on mobile, the viewer canvas wasn't initializing to the correct size. The resize calculation ran before the DOM size was finalized right after the viewer mounted, causing the 3D model to render squished or clipped. Additionally, just a blank screen was shown during 3D file loading, leaving users unable to tell whether the page was loading or had errored.
-- **Solve**: Fixed the resize event timing to trigger on the next tick after viewer mount using `requestAnimationFrame`. Developed a new circular progress indicator to visually show 3D file loading progress.
+- **Solve**: Fixed the resize event timing to trigger on the next frame after viewer mount using `requestAnimationFrame`. Developed a new circular progress indicator to visually show 3D file loading progress.
 - **Result**: Initial render size bug resolved; loading state clearly displayed.
 
 ### Canvas Resize on Portrait/Landscape Orientation Change
-- **Problem**: The 3D canvas didn't resize correctly when switching between portrait and landscape on mobile. Canvas dimensions are calculated from browser client dimensions, requiring recalculation on orientation change. `Screen.orientation` API had no Safari cross-browser support, and CSS `orientation` media query couldn't be applied since the 3D canvas size is controlled via inline styles.
+- **Problem**: The 3D canvas didn't resize correctly when switching between portrait and landscape on mobile. Canvas dimensions are calculated from browser client dimensions, requiring recalculation on orientation change. `Screen.orientation` API was not supported in Safari, and CSS `orientation` media query couldn't be applied since the 3D canvas size is controlled via inline styles.
 - **Solve**: Used `window.resize` event to detect orientation changes and trigger canvas size recalculation.
 - **Result**: 3D canvas resizes correctly on portrait/landscape switch.
 
@@ -45,7 +45,7 @@ A mobile-dedicated viewer page for 3D garments on the main page. Provides basic 
 - **Result**: Full-screen 3D viewer secured; on-demand list access available via Bottom Sheet.
 
 ### Memory Leak Elimination and Reflow Minimization for Long-Session Performance
-- **Problem**: After extended use of the mobile viewer page, the browser would slow down or forcefully close the tab. Traced via `debugger` and Chrome DevTools Memory Sampling Profile, two root causes were found. First, a Heap Memory Leak from event listeners accumulating after component unmount — event handlers were declared outside `useEffect`, creating a new function instance on every render that was registered but never removed during cleanup. Second, repeated Reflow on bottom tab switching degraded rendering performance.
+- **Problem**: After extended use of the mobile viewer page, the browser would slow down or forcefully close the tab. Traced via `debugger` and Chrome DevTools Memory Sampling Profile, two root causes were found. First, a Heap Memory Leak from event listeners accumulating after component unmount - event handlers were declared outside `useEffect`, creating a new function instance on every render that was registered but never removed during cleanup. Second, repeated Reflow on bottom tab switching degraded rendering performance.
 - **Solve**: Moved event handlers inside `useEffect` for consistent reference on register/remove. Added explicit `removeEventListener` in cleanup. Instead of unmounting components on tab switch, managed data in the parent component and used `display: none` to prevent Reflow.
 - **Result**: Memory leak resolved during long-session use; tab switch performance improved; forced tab closure eliminated.
 

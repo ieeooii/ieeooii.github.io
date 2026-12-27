@@ -19,7 +19,7 @@ export const ko: Translations = {
     },
   },
   footer: {
-    tagline: '문제를 구조로 바꾸다.\n— AI는 일하는 방법론이다.',
+    tagline: '문제를 구조로 바꾸다.\n- AI는 일하는 방법론이다.',
     contact: '연락처',
     copyright: '© 2026 Woojin Lee. All rights reserved.',
   },

@@ -42,7 +42,7 @@ Structured as a **2-step modal flow**, with Step 1 for basic info (title, code, 
 - **Solve**: Branched category fetch API calls based on market type enum. Encapsulated upload form data construction and API call into a single store action so that market type branching logic is not exposed in components.
 - **Result**: Components call only a single store action regardless of market type; market type branching is handled internally in the store.
 
-### File Attachment Store Separation to Remove Form State Coupling
+### File Attachment Store Separation to Reduce Form State Coupling
 
 - **Problem**: Thumbnail images and additional product images have different lifecycles from the upload flow. Thumbnails are uploaded immediately with preview in Step 1, while product images support reordering in Step 2. Mixing this file state in the main store increases complexity.
 - **Solve**: Separated file attachment state (thumbnail, image list, upload progress, reorder logic) into a dedicated store. The main store handles form data, step, and upload state, and references the attachment store to integrate file data at final submission.
@@ -50,9 +50,9 @@ Structured as a **2-step modal flow**, with Step 1 for basic info (title, code, 
 
 ### Real-Time Computation of Mutually Dependent Original Price, Sales Price, and Discount Rate via Observable
 
-- **Problem**: Three values — original price, sales price, and discount percentage — are mutually dependent. A UX was needed where entering a discount automatically calculates the sales price, and directly entering a sales price back-calculates the discount.
+- **Problem**: Three values - original price, sales price, and discount percentage - are mutually dependent. A UX was needed where entering a discount automatically calculates the sales price, and directly entering a sales price back-calculates the discount.
 - **Solve**: Managed the three values as MobX observables, with each input handler immediately updating the related values. Included validation for abnormal inputs (e.g., sales price > original price) in the submission condition computed to block submission entirely.
-- **Result**: Mutual calculation of the three values is automatically derived in the store; abnormal inputs automatically disable the submit button.
+- **Result**: Entering one value immediately recalculates the other two; abnormal inputs automatically disable the submit button.
 
 ### Conditional UI Design Based on Review Status Enum + Computed
 
@@ -62,4 +62,4 @@ Structured as a **2-step modal flow**, with Step 1 for basic info (title, code, 
 
 ## Retrospective / Lessons Learned
 
-This feature was effectively deprecated when removed from the context menu in March 2021. The store-level encapsulation of the 2-step flow and market type branching itself worked well during development, but ultimately the service direction changed and the feature was withdrawn. Through the experience of **removing UI components and the store while retaining the API layer when a feature is deprecated**, I learned that evaluating dependency scope by layer is important when deleting features.
+This feature was effectively deprecated when removed from the context menu in March 2021. The store-level encapsulation of the 2-step flow and market type branching itself worked well during development, but ultimately the service direction changed and the feature was discontinued. Through the experience of **removing UI components and the store while retaining the API layer when a feature is deprecated**, I learned that evaluating dependency scope by layer is important when deleting features.

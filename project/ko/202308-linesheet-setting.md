@@ -3,7 +3,7 @@ thumbnail: /images/projects/202408-linesheet-setting-status.webp
 gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 ---
 
-# Line Sheet 설정 — 마스터 데이터 관리
+# Line Sheet 설정 - 마스터 데이터 관리
 
 | 항목 | 내용 |
 |------|------|
@@ -21,11 +21,11 @@ gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 
 <div class="img-row-2">
 
-![Line Sheet 설정 — Status](/images/projects/202408-linesheet-setting-status.webp)
-![Line Sheet 설정 — Customer Type](/images/projects/202408-linesheet-setting-customer-type.webp)
-![Line Sheet 설정 — Sales Channel](/images/projects/202408-linesheet-setting-sales-channel.webp)
-![Line Sheet 설정 — Store Type](/images/projects/202408-linesheet-setting-store-type.webp)
-![Line Sheet 설정 — Colorway](/images/projects/202408-linesheet-setting-colorway.webp)
+![Line Sheet 설정 - Status](/images/projects/202408-linesheet-setting-status.webp)
+![Line Sheet 설정 - Customer Type](/images/projects/202408-linesheet-setting-customer-type.webp)
+![Line Sheet 설정 - Sales Channel](/images/projects/202408-linesheet-setting-sales-channel.webp)
+![Line Sheet 설정 - Store Type](/images/projects/202408-linesheet-setting-store-type.webp)
+![Line Sheet 설정 - Colorway](/images/projects/202408-linesheet-setting-colorway.webp)
 
 </div>
 
@@ -40,7 +40,7 @@ gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 ### 드래그 앤 드롭 공통 컴포넌트 재사용
 
 - **Problem**: 드래그 앤 드롭이 가능한 설정 레이아웃을 4개 도메인마다 따로 구현하면 코드 중복과 유지보수 비용이 발생한다.
-- **Solve**: 기존 설정 페이지에서 구축한 드래그 앤 드롭 공통 컴포넌트를 4개 타입 모두에 재사용. 각 도메인 컴포넌트는 데이터와 CRUD 핸들러만 주입하면 되는 구조 — 드래그 앤 드롭 로직, 아이템 렌더링, 순서 변경 API 연동은 공통 컴포넌트가 처리.
+- **Solve**: 기존 설정 페이지에서 구축한 드래그 앤 드롭 공통 컴포넌트를 4개 타입 모두에 재사용. 각 도메인 컴포넌트는 데이터와 CRUD 핸들러만 주입하면 되는 구조 - 드래그 앤 드롭 로직, 아이템 렌더링, 순서 변경 API 연동은 공통 컴포넌트가 처리.
 - **Result**: 새로운 설정 타입이 추가될 때 공통 레이아웃 컴포넌트를 즉시 재사용 가능한 구조
 
 ### MobX 서브 스토어 모듈화
@@ -51,4 +51,4 @@ gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 
 ## 회고 / 아쉬웠던 점
 
-4개 타입이 동일한 구조를 가진다는 점에서 "공통 컴포넌트를 먼저 만들고 각 도메인이 그 위에 올라타는 방식"이 자연스럽게 도출됐다. 배열 선언 하나로 탭 UI, 동적 컴포넌트 로딩, 탭 전환 시 데이터 초기화가 모두 연결되는 구조가 완성됐을 때, **데이터 주도(data-driven) 설계의 장점**을 실감했다. 새 타입 추가 시 배열에 항목 하나를 추가하는 것만으로 동작한다.
+4개 타입이 동일한 구조를 가진다는 점에서 "공통 컴포넌트를 먼저 만들고 그 위에 각 도메인을 구현하는 방식"이 자연스럽게 도출됐다. 배열 선언 하나로 탭 UI, 동적 컴포넌트 로딩, 탭 전환 시 데이터 초기화가 모두 연결되는 구조가 완성됐을 때, **데이터 주도(data-driven) 설계의 장점**을 실감했다. 새 타입 추가 시 배열에 항목 하나를 추가하는 것만으로 동작한다.

@@ -1,5 +1,5 @@
 ---
-thumbnail: /images/projects/202606-upload-flow.webp
+thumbnail: /images/projects/202607-upload-flow.webp
 gradient: linear-gradient(135deg, #e3f6f8, #bfe6ec)
 ---
 
@@ -11,7 +11,7 @@ gradient: linear-gradient(135deg, #e3f6f8, #bfe6ec)
 | Category | SaaS |
 | Service | CLO-SET |
 | Tech Stack | React, TypeScript, TanStack Query v5, Jotai, Vitest, Ladle, MSW |
-| Period | 2026.06 ~ 2026.11 |
+| Period | 2026.07 ~ 2026.08 |
 | Team | 1 frontend engineer (sole designer and developer) |
 | Service Link | [v2.clo-set.com](https://v2.clo-set.com) |
 
@@ -86,16 +86,16 @@ After picking files, the user moves through file info → location (season or fo
 
 <div class="img-row-3">
 
-![File info and upload options](/images/projects/202606-upload-flow-folder-1.webp)
-![Location - list view](/images/projects/202606-upload-flow-folder-2.webp)
-![Choosing the asset type](/images/projects/202606-upload-flow-folder-4.webp)
+![File info and upload options](/images/projects/202607-upload-flow-folder-1.webp)
+![Location - list view](/images/projects/202607-upload-flow-folder-2.webp)
+![Choosing the asset type](/images/projects/202607-upload-flow-folder-4.webp)
 
 </div>
 
 <div class="img-row-2">
 
-![Location - tree view](/images/projects/202606-upload-flow-folder-3.webp)
-![Required info](/images/projects/202606-upload-flow-folder-5.webp)
+![Location - tree view](/images/projects/202607-upload-flow-folder-3.webp)
+![Required info](/images/projects/202607-upload-flow-folder-5.webp)
 
 </div>
 
@@ -109,8 +109,8 @@ Once the upload starts, the modal closes and the app-wide upload panel takes ove
 
 <div class="img-row-2">
 
-![Upload in progress](/images/projects/202606-upload-flow-folder-6-uploading.webp)
-![Upload complete](/images/projects/202606-upload-flow-folder-6-complete.webp)
+![Upload in progress](/images/projects/202607-upload-flow-folder-6-uploading.webp)
+![Upload complete](/images/projects/202607-upload-flow-folder-6-complete.webp)
 
 </div>
 
@@ -124,16 +124,16 @@ The steps differ by entry point, but the screens and behavior stay the same.
 
 <div class="img-row-1">
 
-![Upload menu in a folder](/images/projects/202606-upload-flow-folder-0-dropdown.webp)
+![Upload menu in a folder](/images/projects/202607-upload-flow-folder-0-dropdown.webp)
 
 </div>
 
 <div class="img-row-2">
 
-![Turntable image upload](/images/projects/202606-upload-flow-folder-7-turntable.webp)
-![Blank asset - choosing a location](/images/projects/202606-upload-flow-folder-8-blank.webp)
-![Upload from a season - choosing a folder](/images/projects/202606-upload-flow-season-1.webp)
-![Library - requesting a new asset](/images/projects/202606-upload-flow-library-1-request.webp)
+![Turntable image upload](/images/projects/202607-upload-flow-folder-7-turntable.webp)
+![Blank asset - choosing a location](/images/projects/202607-upload-flow-folder-8-blank.webp)
+![Upload from a season - choosing a folder](/images/projects/202607-upload-flow-season-1.webp)
+![Library - requesting a new asset](/images/projects/202607-upload-flow-library-1-request.webp)
 
 </div>
 

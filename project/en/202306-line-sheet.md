@@ -32,23 +32,23 @@ Implemented an interactive Line Sheet (seasonal product listing document) inside
 
 ### Custom Cell Editor / Renderer by Cell Type
 
-- **Problem**: The data fashion MDs edit isn't simple text. There are 8+ different cell types — workflow status, date, quantity, sales channels (multi-checkbox), tags, carryover status, etc. — each requiring different UI and validation logic. Editable and non-editable cells also needed to be visually distinguished. Fields like colorway number that must be unique required asynchronous validation.
+- **Problem**: The data fashion MDs edit isn't simple text. There are 8+ different cell types - workflow status, date, quantity, sales channels (multi-checkbox), tags, carryover status, etc. - each requiring different UI and validation logic. Editable and non-editable cells also needed to be visually distinguished. Fields like colorway number that must be unique required asynchronous validation.
 - **Solve**: Built independent components for each cell type (text, single select, multi-checkbox, tag, date, price, etc.) using AG Grid's `cellEditor` / `cellRenderer` interfaces. Colorway number duplicate validation uses AbortController to cancel previous requests, validating only against the last input on the server. Deleted workflows are shown with a deletion indicator in cells but prevented from being reselected.
 - **Result**: Spreadsheet-level interactive editing UX implemented. Cell type separation into independent components enables new cell types to be added without affecting existing code.
 
-### Infinite Scroll — Scroll Position Preservation via Manual Cache Update
+### Infinite Scroll - Scroll Position Preservation via Manual Cache Update
 
 - **Problem**: Duplicate request bug with `useInfiniteQuery` and Intersection Observer combination. The observer triggered immediately on mount, causing a next-page request while already loading. Additionally, invalidating the entire query after a cell edit would re-fetch hundreds of rows from the beginning, resetting the scroll position.
-- **Solve**: Separated into a custom hook and added `isFetching` state check inside the observer callback to block duplicate requests. On successful cell edit, instead of invalidating the entire query, re-sliced the changed row data to match the original page structure and directly replaced the cache via `queryClient.setQueryData()`. On thumbnail/list mode switch, cache is reset to maintain data consistency.
+- **Solve**: Separated into a custom hook and added `isFetching` state check inside the observer callback to block duplicate requests. On successful cell edit, instead of invalidating the entire query, split the changed row data back into the original page structure and directly replaced the cache via `queryClient.setQueryData()`. On thumbnail/list mode switch, cache is reset to maintain data consistency.
 - **Result**: Stable infinite scroll without duplicate requests; scroll position and page state preserved after edits.
 
 ### Row Spanning and Virtual Scroll Row Index Mismatch Resolution
 
 - **Problem**: The Line Sheet data structure is a 1:N relationship of a single style item to N colorways. Style-level common attributes (thumbnail, name, etc.) need to be merged across the number of colorway rows. In AG Grid's virtual scroll environment, two issues arose. First, CSS height for merged cells wasn't auto-calculated when Row Spanning was applied, breaking the layout. Second, during cell editing, `rowIndex` was provided as a viewport-relative index rather than the absolute index of the full data array, causing the logic to batch-update all colorway rows of the same style to modify the wrong rows.
-- **Solve**: Calculated the merge range based on colorway count via a `rowSpan` callback, and directly calculated and applied merged cell height in CSS based on colorway count and row height. For the row index mismatch, corrected the absolute index using a colorway offset, then forward-scanned to batch-update all rows belonging to the same style item.
+- **Solve**: Calculated the merge range based on colorway count via a `rowSpan` callback, and directly calculated and applied merged cell height in CSS based on colorway count and row height. For the row index mismatch, corrected the absolute index using a colorway offset, then scanned sequentially to batch-update all rows belonging to the same style item.
 - **Result**: 1:N colorway structure visually merged naturally; batch update of all colorway rows works correctly even in virtual scroll environment.
 
-### Mutation Dispatcher — API Routing by Field Type
+### Mutation Dispatcher - API Routing by Field Type
 
 - **Problem**: Among 35 columns, each editable field had different request parameter structures and API endpoints. Special fields like workflow, category, tags, and colorway name required dedicated APIs while the rest used a generic modification API. Handling all branching in a single function would bloat the code and widen the modification scope when adding new fields.
 - **Solve**: Defined special-handling field types as a TypeScript discriminated union and built a mutation handler map keyed by each type. On edit events, the dispatcher looks up and executes the corresponding mutation from the handler map based on field type. Generic fields use a single API call, with a data transformation layer inside the dispatcher that extracts IDs for single-select and converts to ID arrays for multi-select.

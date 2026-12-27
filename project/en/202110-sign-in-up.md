@@ -55,18 +55,18 @@ Fully migrated and renewed the legacy jQuery + Less CSS authentication flow to R
 ### Multi-Authentication Method Error Handling and postMessage Origin Verification for SSO Spoofing Defense
 
 - **Problem**: Authentication methods include standard ID/PW, Google OAuth, external SW credentials, and Enterprise SSO. Enterprise SSO in particular receives tokens via `postMessage` after IdP authentication completes in a popup, and unregistered account errors require "error notification and retry" instead of "re-registration guidance" unlike OAuth.
-- **Solve**: Enterprise SSO opens a popup and receives tokens via `postMessage` events. Only processes tokens after verifying that `event.origin` is an allowed domain to prevent spoofing. On unregistered account errors, branches based on SSO status — SSO shows an error modal (re-registration not possible), while standard OAuth redirects to the terms agreement page. OAuth error code handling uses a dispatch table pattern keyed by error codes for condition-free extensible structure.
+- **Solve**: Enterprise SSO opens a popup and receives tokens via `postMessage` events. Only processes tokens after verifying that `event.origin` is an allowed domain to prevent spoofing. On unregistered account errors, branches based on SSO status - SSO shows an error modal (re-registration not possible), while standard OAuth redirects to the terms agreement page. OAuth error code handling uses a dispatch table pattern keyed by error codes for condition-free extensible structure.
 - **Result**: Multiple authentication methods handled consistently in a single external authentication store; postMessage origin verification for spoofing defense.
 
 ### Login Error and Account Lock Handling via Error Code Dispatch Table
 
-- **Problem**: OAuth login failures (wrong credentials, unverified email, attempt limit exceeded, etc.) and account locking require different content and actions per error code. Branching with `if/else` causes non-linear growth of branching logic with each error case. Account locking also needed consistent handling across multiple entry points including login, password change, and email re-verification banner.
-- **Solve**: Mapped each case's modal content (title, body, button action) via a dispatch table keyed by error codes. "Attempt limit exceeded" errors calculate remaining lock time from server response and dynamically display it in the modal. Account lock state is detected from the login store's state observable to trigger the modal — the same modal component is reused from password change and email re-verification banner entry points.
+- **Problem**: OAuth login failures (wrong credentials, unverified email, attempt limit exceeded, etc.) and account locking require different content and actions per error code. Branching with `if/else` adds another branch with every new error case, making it harder to maintain. Account locking also needed consistent handling across multiple entry points including login, password change, and email re-verification banner.
+- **Solve**: Mapped each case's modal content (title, body, button action) via a dispatch table keyed by error codes. "Attempt limit exceeded" errors calculate remaining lock time from server response and dynamically display it in the modal. Account lock state is detected from the login store's state observable to trigger the modal - the same modal component is reused from password change and email re-verification banner entry points.
 - **Result**: Clear guidance per error code; consistent handling across all entry points in account lock state.
 
-### Password Find / Reset / Set / Change Flow — Single Container Integration
+### Password Find / Reset / Set / Change Flow - Single Container Integration
 
-- **Problem**: Existing password-related flows operated on modals, but the new design required dedicated pages. Four types — reset / set / change / initial password change — each have different APIs and parameters but nearly identical UI structure, risking duplicate component proliferation. The `returnUrl` parameter also needed consistent propagation across all entry paths.
+- **Problem**: Existing password-related flows operated on modals, but the new design required dedicated pages. Four types - reset / set / change / initial password change - each have different APIs and parameters but nearly identical UI structure, risking duplicate component proliferation. The `returnUrl` parameter also needed consistent propagation across all entry paths.
 - **Solve**: Distinguished password types (reset / set / change / initial change) via enum, using a dispatch table pattern that calls different handlers per type within a single container. `step` observable manages "input stage → completion notification stage" transitions. `returnUrl` propagation unified via a common utility function.
 - **Result**: All password scenarios handled in a single container minimizing code duplication; `returnUrl` propagation bugs resolved.
 
@@ -77,18 +77,18 @@ Fully migrated and renewed the legacy jQuery + Less CSS authentication flow to R
 - **Result**: Independent re-rendering per field maintains input responsiveness; ref-based keyboard navigation improves form accessibility.
 
 ### Paid Plan Account Re-registration Prevention (2022.11)
-- **Problem**: When an account that previously used a paid plan re-registers with the same email after withdrawal, it conflicts with existing payment/plan data. A condition bug in the duplicate email handling logic allowed paid accounts to proceed with the re-registration flow.
+- **Problem**: When an account that previously used a paid plan re-registers with the same email after withdrawal, it conflicts with existing payment/plan data. Preventing this required the duplicate email check to correctly distinguish paid accounts.
 - **Solve**: Fixed the paid account detection condition in the duplicate email check API response and branched paid plan account re-registration attempts to a separate guidance flow.
 - **Result**: Prevented data conflicts from paid account re-registration.
 
 ### Open Redirect Security Vulnerability Fix (2024.03)
 
-- **Problem**: A bug in the `returnUrl` parameter validation logic allowed certain malformed input values to pass as valid URLs. This created an Open Redirect vulnerability enabling redirects to arbitrary external domains via crafted links.
+- **Problem**: The existing `returnUrl` parameter validation did not sufficiently filter certain malformed inputs. Preventing Open Redirect, where crafted links redirect to arbitrary external domains, required stronger validation.
 - **Solve**: Explicitly blocked malformed string inputs in the `returnUrl` validation function. Replaced the logic with hostname comparison after URL parsing to block all values outside the allowed domain whitelist. Falls back to a safe default path on validation failure.
-- **Result**: Open Redirect vulnerability completely blocked; strengthened redirect security in the authentication flow.
+- **Result**: Redirects outside allowed domains blocked; strengthened redirect security in the authentication flow.
 
 ## Retrospective
 
-The pre-migration jQuery-based authentication pages were contained within the BE repository, with templates directly bound to BE data keys. Separating into the FE repo broke BE dependencies, enabling FE-driven decisions on component design, state management, and error handling — resulting in a much more independent and extensible architecture.
+The pre-migration jQuery-based authentication pages were contained within the BE repository, with templates directly bound to BE data keys. Separating into the FE repo broke BE dependencies, enabling FE-driven decisions on component design, state management, and error handling - resulting in a much more independent and extensible architecture.
 
-Sign In/Up is both the service's first entry point and the most security-sensitive area. I learned that the quality of user experience is determined by how meticulously error scenarios are handled. OAuth errors, account locking, and re-registration blocking are invisible in normal flows but are actually encountered by quite a few users. I confirmed in this project that the error code dispatch table pattern has clearly better scalability than `if/else` as cases grow. The Open Redirect vulnerability discovered in 2024 left the lesson that when validating URL parameters, not just empty values but various malformed inputs must be comprehensively considered.
+Sign In/Up is both the service's first entry point and the most security-sensitive area. I learned that the quality of user experience is determined by how meticulously error scenarios are handled. OAuth errors, account locking, and re-registration blocking are invisible in normal flows but are actually encountered by quite a few users. I confirmed in this project that the error code dispatch table pattern has clearly better scalability than `if/else` as cases grow. The 2024 Open Redirect hardening work left the lesson that when validating URL parameters, not just empty values but various malformed inputs must be comprehensively considered.

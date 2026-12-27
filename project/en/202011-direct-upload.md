@@ -58,7 +58,7 @@ A feature for directly uploading 3D garment files (`.zprj`, `.zpac`, etc.) creat
 
 ### Client-Side Pre-Validation Including Binary Header Parsing
 
-- **Problem**: Allowed file types are diverse — 3D files, images, videos, documents — each with different size limits (general max 1GB, video 200MB, GIF 20MB). File extensions alone cannot guarantee actual file format (especially animated GIF/WebP), and image resolution exceedance and filename special characters also needed to be blocked before server processing.
+- **Problem**: Allowed file types are diverse - 3D files, images, videos, documents - each with different size limits (general max 1GB, video 200MB, GIF 20MB). File extensions alone cannot guarantee actual file format (especially animated GIF/WebP), and image resolution exceedance and filename special characters also needed to be blocked before server processing.
 - **Solve**: Performed filename special character checks, type-specific size limit comparisons, and image resolution validation on the client before upload. Animation detection was done by directly reading file binary headers. Failed checks classify the file with its error type and display specific guidance to the user.
 - **Result**: Invalid files blocked on the client before server transmission; clear guidance provided by error cause.
 
@@ -70,7 +70,7 @@ A feature for directly uploading 3D garment files (`.zprj`, `.zpac`, etc.) creat
 
 ### Behavior-Driven Testing for Multi-Step Interaction Scenarios with Enzyme
 
-- **Problem**: No automated means to verify that various interaction scenarios — step transitions, file selection, error occurrence, group switching — work as expected in the multi-step flow. As state combinations grow complex, manual testing alone cannot prevent regressions.
+- **Problem**: No automated means to verify that various interaction scenarios - step transitions, file selection, error occurrence, group switching - work as expected in the multi-step flow. As state combinations grow complex, manual testing alone cannot prevent regressions.
 - **Solve**: Wrote behavior-driven test code with Enzyme for user interaction scenarios. Composed test cases that automatically verify key behaviors such as step transitions, error states, and selection state reset after group switching.
 - **Result**: Automated testing coverage for key interaction scenarios; regression prevention during subsequent refactoring.
 

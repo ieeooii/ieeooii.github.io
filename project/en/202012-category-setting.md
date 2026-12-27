@@ -3,7 +3,7 @@ thumbnail: /images/projects/202007-category-filter.webp
 gradient: linear-gradient(135deg, #f0fdf4, #dcfce7)
 ---
 
-# Brand Category Settings — Multi-Level Hierarchy Management
+# Brand Category Settings - Multi-Level Hierarchy Management
 
 | Field | Details |
 |-------|---------|
@@ -17,7 +17,7 @@ gradient: linear-gradient(135deg, #f0fdf4, #dcfce7)
 
 ## Overview
 
-A settings page for fashion brand administrators to manage clothing categories in a hierarchical structure up to 4 levels deep. Users can navigate by clicking from root categories down to sub-categories, adding, editing, and deleting nodes, and reordering within each level via drag and drop. Designed a **column-based tree navigation UI** where the number and content of visible columns are dynamically determined by which category the user has selected. The MobX `Map`-based flat data structure and column computing logic were the core design challenges of this feature.
+A settings page for fashion brand administrators to manage clothing categories in a hierarchical structure up to 4 levels deep. Users can navigate by clicking from root categories down to sub-categories, adding, editing, and deleting nodes, and reordering within each level via drag and drop. Designed a **column-based tree navigation UI** where the number and content of visible columns are dynamically determined by which category the user has selected. The MobX `Map`-based flat data structure and column calculation logic were the core design challenges of this feature.
 
 <div class="img-row-2">
 
@@ -31,7 +31,7 @@ A settings page for fashion brand administrators to manage clothing categories i
 ### Column-Based Tree Navigation UI Design
 
 - **Problem**: When representing a 4-level category tree as a UI, the traditional indentation approach takes up a lot of horizontal space as depth increases and makes it hard to see the current selection path at a glance. CLOSET needed a structure similar to macOS Finder's column view, where the children of the selected node expand in a new column to the right.
-- **Solve**: Managed the currently selected path (the selected index at each depth) as a MobX observable using an `openedCategoryIdxes` array. In `useEffect`, traversed this array with `reduce` to compute the list of columns to display (`groupList`) — filtered child nodes from `categoryMap` based on the selected node's `CategoryId` to generate the next column's data. Rendering maps the `groupList` array to display column-unit components (`CategoryTreeColumn`).
+- **Solve**: Managed the currently selected path (the selected index at each depth) as a MobX observable using an `openedCategoryIdxes` array. In `useEffect`, traversed this array with `reduce` to compute the list of columns to display (`groupList`) - filtered child nodes from `categoryMap` based on the selected node's `CategoryId` to generate the next column's data. Rendering maps the `groupList` array to display column-unit components (`CategoryTreeColumn`).
 - **Result**: Implemented a column tree UI where the selection path is always visually highlighted; current position clearly displayed even at 4 levels deep.
 
 ### MobX Map-Based Flat Data Structure + Filtering
@@ -48,8 +48,8 @@ A settings page for fashion brand administrators to manage clothing categories i
 
 ### Category Activation / Reset / Copy from Another Company
 
-- Designed a toggle to activate/deactivate the category feature itself — displays the `ActivateCategory` screen when inactive, exposes the tree editing UI only when active.
-- Developed full category reset (`CategoryResetOption`) and copy category structure from another company (`CategoryResetOption`) features — supports fashion brands in reusing existing structures during initial setup.
+- Designed a toggle to activate/deactivate the category feature itself - displays the `ActivateCategory` screen when inactive, exposes the tree editing UI only when active.
+- Developed full category reset (`CategoryResetOption`) and copy category structure from another company (`CategoryResetOption`) features - supports fashion brands in reusing existing structures during initial setup.
 - Implemented a confirmation modal including a warning message (multilingual emphasis via `Trans` component) that deleting a category will cascade-delete all sub-categories.
 
 ## Retrospective / Lessons Learned

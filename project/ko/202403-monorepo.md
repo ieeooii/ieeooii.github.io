@@ -14,11 +14,11 @@ gradient: linear-gradient(135deg, #eaeaed, #d0d2d8)
 | 개발 기간 | 2023.05 ~ 2024.03 |
 | 인원 | 프론트엔드 1, 데브옵스 1, 프로덕트 디자이너 1, 백엔드 1 (프론트엔드 단독 주도) |
 | 서비스 링크 | [style.clo-set.com](https://style.clo-set.com) |
-| 블로그 | [Monorepo — Yarn vs Lerna vs Turbo](https://ieeooii.notion.site/Monorepo-Yarn-vs-Lerna-vs-Turbo-5fc49b69b2c54a18ac1d1bc7677af536?pvs=143) |
+| 블로그 | [Monorepo - Yarn vs Lerna vs Turbo](https://ieeooii.notion.site/Monorepo-Yarn-vs-Lerna-vs-Turbo-5fc49b69b2c54a18ac1d1bc7677af536?pvs=143) |
 
 ## 소개
 
-레거시 One-Repo 구조로 인한 빌드 타임 증가와 과도한 코드 의존성, Core Web Vitals 지표 악화 문제 해결. CLO-SET v3 프로젝트의 yarn workspaces 기반 모노레포를 초기 설계하고, 공통 API 클라이언트 패키지 구축 및 App Router 기반 아키텍처 재설계까지 전 과정을 주도했다. 모노레포 전환으로 로딩 속도 40% 개선, 핵심 성능 지표 35% 향상.
+레거시 One-Repo 구조로 인한 빌드 타임 증가와 과도한 코드 의존성, Core Web Vitals 지표 악화 문제를 해결하기 위해 CLO-SET v3 프로젝트의 yarn workspaces 기반 모노레포를 초기 설계하고, 공통 API 클라이언트 패키지 구축 및 App Router 기반 아키텍처 재설계까지 전 과정을 주도했다. 모노레포 전환으로 로딩 속도 40% 개선, 핵심 성능 지표 35% 향상.
 
 ![모노레포 3D 뷰어 리뉴얼](/images/projects/202305-monorepo-3d-viewer-renewal.webp)
 
@@ -41,7 +41,7 @@ gradient: linear-gradient(135deg, #eaeaed, #d0d2d8)
   - **레이어 계층화**: `config` → `shared` → `ui` → `viewer` → `apps` 순서로 의존성 방향을 단방향으로 고정. 상위 레이어는 하위 레이어를 참조할 수 없도록 구조적으로 강제
   - **공유 패키지 목적별 분리**: API 클라이언트, 커스텀 훅 모음, 범용 유틸리티, 전역 상태 atom, React Query 공통 설정, i18n, 소켓 클라이언트, 쿠키 관리 등 도메인별로 패키지를 분리해 불필요한 번들 포함 방지
   - **API 클라이언트 패키지 설계**: axios 인스턴스를 중앙화하고 API 버전별(v1/v2/v3)로 factory 함수로 추상화. React Query와 연동하는 query/mutation hook 기반으로 설계해 앱별 중복 구현 방지
-  - **workspace 프로토콜**: 내부 패키지는 workspace 참조로 로컬 소스를 직접 소비하되, 빌드 결과물은 `dist/`로 격리해 앱이 빌드된 패키지만 참조하도록 관리
+  - **workspace 프로토콜**: 내부 패키지는 workspace 참조로 로컬 패키지를 참조하되, 빌드 결과물은 `dist/`로 격리해 앱이 빌드된 패키지만 참조하도록 관리
 - **Result**: 앱 추가 시 공유 패키지 import 한 줄로 기능 재사용 가능. API 버전 마이그레이션 시 API 클라이언트 패키지 내부 변경만으로 모든 앱에 일괄 적용됨
 - **Insight**: 패키지 수가 많아질수록 소유자와 용도가 불명확해져 중복 패키지가 생긴다. 패키지 생성 시 목적·소유자·사용처를 README에 기록하는 것이 장기적으로 가장 중요한 관례였다.
 
@@ -69,17 +69,17 @@ gradient: linear-gradient(135deg, #eaeaed, #d0d2d8)
 
 ### App Router 기반 렌더링 아키텍처 설계
 
-- **Problem**: Pages Router 기반 구조에서 뷰 타입별 페이지 전환 시 레이아웃 리마운트가 발생해, SSR 데이터 패칭과 클라이언트 상태가 분리되지 않아 워터폴 요청과 데이터 불일치가 반복 발생
+- **Problem**: Pages Router 기반 구조에서 뷰 타입별 페이지 전환 시 레이아웃 리마운트가 발생했다. 또한 SSR 데이터 패칭과 클라이언트 상태가 분리되지 않아 워터폴 요청과 데이터 불일치가 반복 발생
 - **Solve**:
   - **렌더링 구조 재설계**: Parallel Routes로 뷰 타입별 슬롯을 분리해 전환 시 레이아웃을 유지하고, 서버 컴포넌트에서 데이터를 미리 패칭해 HydrationBoundary로 클라이언트에 전달. Next.js dynamic import로 페이지 단위 코드 스플리팅 적용해 초기 로딩 리소스 최소화
   - **앱 레이어 설계**: Next.js middleware에서 인증·언어 라우팅을 처리해 페이지 컴포넌트가 인증 로직을 알지 못하도록 분리
 - **Result**: 뷰 전환 시 레이아웃 리마운트 제거 및 초기 데이터 워터폴 해소
 - **Insight**: App Router 전환은 단순한 기술 선택이 아니라 팀 전체가 새로운 렌더링 모델을 이해해야 하는 변화였다. Pages Router의 한계를 데이터로 정리해 발표하고 설득하는 과정이 기술 결정만큼 중요했고, 서버/클라이언트 컴포넌트 경계를 컨벤션으로 명문화하지 않으면 시간이 지나며 경계가 흐려진다는 것을 경험했다.
 
-### URL 설계 — Path Variable / Query Parameter 역할 분리
+### URL 설계 - Path Variable / Query Parameter 역할 분리
 
 - **Problem**: App Router 전환 과정에서 일부 URL이 Path Parameter로 뷰 상태·필터 조건을 전달하고 있었다. `/items/category-id/sort-type`처럼 선택 상태를 경로에 포함하면, 정렬·필터가 바뀔 때마다 별도의 라우트로 처리돼 레이아웃 리마운트가 발생하거나 히스토리가 불필요하게 쌓인다.
-- **Solve**: RESTful API 설계 원칙을 URL 구조에 적용 — **어떤 자원의 위치를 특정하는 경우에만 Path Variable**을 사용하고, **정렬·필터처럼 같은 자원을 다른 방식으로 보여주는 경우는 Query Parameter**로 전환. 예: `/items/[id]` → 특정 아이템 식별, `/items?category=X&sort=recent` → 필터링된 목록.
+- **Solve**: RESTful API 설계 원칙을 URL 구조에 적용 - **어떤 자원의 위치를 특정하는 경우에만 Path Variable**을 사용하고, **정렬·필터처럼 같은 자원을 다른 방식으로 보여주는 경우는 Query Parameter**로 전환. 예: `/items/[id]` → 특정 아이템 식별, `/items?category=X&sort=recent` → 필터링된 목록.
 - **Result**: 필터·정렬 변경이 라우트 전환이 아닌 쿼리 업데이트로 처리돼 레이아웃 리마운트 없이 상태 유지. URL만으로 현재 뷰 상태를 재현 가능하고 불필요한 히스토리 오염 제거.
 - **Insight**: URL 구조는 라우팅 전략과 직결되기 때문에, 초기 설계 시 Path/Query 역할을 명확히 합의해두지 않으면 App Router 이관 시 반복적인 리팩토링이 필요해진다. 라우팅 설계를 늦게 잡을수록 수정 비용이 커진다는 것을 실감했다.
 
@@ -89,9 +89,9 @@ gradient: linear-gradient(135deg, #eaeaed, #d0d2d8)
 - **Solve**:
   - **Jotai 전환**: Recoil·Zustand 등 대안을 검토했으나, 빠른 개발 속도가 요구되는 팀 상황을 고려해 러닝커브가 낮고 기존 React 패턴과 이질감이 적은 Jotai를 선택. 전역 Observable 의존 구조를 도메인 단위 atom으로 전환해 필요한 슬라이스만 구독하고 파생 atom으로 불필요한 리렌더링 억제
   - **클라이언트·서버 상태 이원화**: UI 인터랙션 상태는 Jotai, API 응답 데이터는 TanStack Query로 계층을 명확히 분리해 규칙화. 쿼리 키를 도메인별로 중앙화해 캐시 무효화 범위를 명시적으로 제어
-  - **Optimistic Update 표준화**: UX 민감한 뮤테이션에 낙관적 업데이트를 적용해 사용자가 인식하는 응답 지연을 제거
-- **Result**: 상태 변이 추적이 어렵던 MobX 구조를 atom 단위로 전환해 사이드이펙트 범위 명확화 / 클라이언트·서버 상태 분리로 캐시 충돌 제거, UX 민감 구간 응답 지연 해소
-- **Insight**: 팀 개발 속도를 우선해 Jotai를 선택했지만, 컴포넌트 외부에서 atom에 접근할 수 없어 외부 상태에 접근해야 할 때 불편함이 있었다. 개발 속도와 유연성 사이의 트레이드오프를 미리 충분히 검토했어야 했고, 외부 접근이 가능한 Zustand가 더 적합했을 것으로 판단된다.
+  - **Optimistic Update 표준화**: UX 민감한 뮤테이션에 낙관적 업데이트를 적용해 사용자가 체감하는 응답 지연을 줄임
+- **Result**: 상태 변이 추적이 어렵던 MobX 구조를 atom 단위로 전환해 사이드이펙트 범위 명확화 / 클라이언트·서버 상태 분리로 캐시 충돌 제거, UX 민감 구간 체감 지연 감소
+- **Insight**: 팀 개발 속도를 우선해 Jotai를 선택했지만, 컴포넌트 외부에서 atom에 접근하기가 번거로워 외부 상태에 접근해야 할 때 불편함이 있었다. 개발 속도와 유연성 사이의 트레이드오프를 미리 충분히 검토했어야 했고, 외부 접근이 간편한 Zustand가 더 적합했을 것으로 판단된다.
 
 ### 컴포넌트 설계 VAC 패턴 전환
 
@@ -106,7 +106,7 @@ gradient: linear-gradient(135deg, #eaeaed, #d0d2d8)
 
 ### 렌더링 최적화 (react-virtuoso + React DevTools Profiler)
 
-- **Problem**: 무거운 자원을 동시에 다루는 페이지에서 불필요한 리렌더링과 초기 로딩 지연으로 대용량 리스트 렌더링 시 스크롤 성능이 저하 발생
+- **Problem**: 무거운 자원을 동시에 다루는 페이지에서 불필요한 리렌더링과 초기 로딩 지연으로 대용량 리스트 렌더링 시 스크롤 성능 저하 발생
 - **Solve**:
   - **성능 병목 파악 후 선별 적용**: React DevTools Profiler로 불필요한 리렌더링 지점을 파악하고, 실제로 비용이 큰 구간에만 React.memo·useMemo·useCallback을 선별 적용
   - **react-virtuoso 가상 스크롤**: 대용량 리스트에 VirtuosoGrid를 도입해 수백~수천 개의 아이템을 DOM에 모두 마운트하지 않도록 처리

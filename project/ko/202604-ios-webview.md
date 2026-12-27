@@ -8,7 +8,7 @@ gradient: linear-gradient(135deg, #ffe4d6, #dbeafe)
 | 항목 | 내용 |
 |------|------|
 | 카테고리 | Side Project |
-| 기술 스택 | React 19, TypeScript, Vite, vanilla-extract, WKWebView, S3, CloudFront, ASM, Route 53 |
+| 기술 스택 | React 19, TypeScript, Vite, vanilla-extract, WKWebView, S3, CloudFront, ACM, Route 53 |
 | 개발 기간 | 2026.04 |
 | 인원 | 1인 (개인 프로젝트) |
 | GitHub | [ieeooii/study-ios-web-view](https://github.com/ieeooii/study-ios-web-view) |
@@ -50,7 +50,7 @@ WebView를 활용하는 하이브리드 앱 패턴을 직접 구현한 사이드
 <div class="img-row-3">
 
 ![커뮤니티 피드 WebView](/images/projects/202604-ios-webview-feed.png)
-![글쓰기 — 이미지 첨부](/images/projects/202604-ios-webview-feed-write.png)
+![글쓰기 - 이미지 첨부](/images/projects/202604-ios-webview-feed-write.png)
 ![네이티브 카메라/갤러리 호출](/images/projects/202604-ios-webview-feed-camera.png)
 
 </div>
@@ -77,12 +77,12 @@ WebView를 활용하는 하이브리드 앱 패턴을 직접 구현한 사이드
 
 ### S3 + CloudFront 인프라 구성 및 GitHub Actions CI/CD
 
-- **Problem**: React SPA를 S3에 올리면 `/event/detail` 같은 경로를 직접 접근하거나 새로고침할 때 S3가 해당 파일을 찾지 못해 403을 반환한다. 또한 커스텀 도메인에 HTTPS를 붙이려면 SSL 인증서가 필요한데, ACM 인증서를 서울 리전(ap-northeast-2)에서 발급했더니 CloudFront 설정에서 선택 자체가 되지 않았다.
+- **Problem**: React SPA를 S3에 올리면 `/event/detail` 같은 경로를 직접 접근하거나 새로고침할 때 S3가 해당 파일을 찾지 못해 403을 반환한다. 또한 커스텀 도메인에 HTTPS를 적용하려면 SSL 인증서가 필요한데, ACM 인증서를 서울 리전(ap-northeast-2)에서 발급했더니 CloudFront 설정에서 선택 자체가 되지 않았다.
 - **Solve**: SPA 라우팅 문제는 CloudFront 오류 페이지에서 403·404를 `/index.html`로 fallback 설정해 해결했다. S3는 정적 파일 저장소라 클라이언트 라우팅을 모르므로 CloudFront 레이어에서 처리해야 한다. 인증서 문제는 CloudFront가 리전 없는 글로벌 서비스라 us-east-1 인증서만 연결 가능하다는 것을 파악하고 재발급해 해결했다. OAC로 S3 직접 접근을 차단하고 CloudFront만 허용했다.
 - **Result**: PR merge → `pnpm build` → S3 업로드 → CloudFront 캐시 무효화까지 자동화. 커스텀 도메인(`study-ios-web-view.ieeooii.com`) HTTPS 서빙.
 
 ## 회고 / 아쉬웠던 점
 
-- **브릿지 명명 고민**: 처음에는 `WebViewBridge` 클래스로 설계했다가, 상태가 없는 순수 유틸이라는 이유로 객체 리터럴로 전환했다. 클래스는 상태와 인스턴스가 필요할 때 적합하고, 순수 함수 묶음은 객체 리터럴이 더 명확하다는 기준을 이 과정에서 정리할 수 있었다.
+- **브릿지 구현 방식 고민**: 처음에는 `WebViewBridge` 클래스로 설계했다가, 상태가 없는 순수 유틸이라는 이유로 객체 리터럴로 전환했다. 클래스는 상태와 인스턴스가 필요할 때 적합하고, 순수 함수 묶음은 객체 리터럴이 더 명확하다는 기준을 이 과정에서 정리할 수 있었다.
 - **WebView touch 딜레이**: 네이티브 ScrollView 안에 임베드된 WKWebView에서 버튼 탭 반응이 느린 문제가 있었다. `webView.scrollView.delaysContentTouches = false`로 Swift 쪽에서 해결하고, CSS의 `touch-action: manipulation`으로 300ms 탭 딜레이를 제거했다. 웹과 네이티브 양쪽을 모두 고려해야 한다는 점을 체감했다.
-- **UIActivityViewController 충돌**: sheet가 열린 상태에서 공유 버튼을 탭하면 "already presenting" 에러가 발생했다. `rootViewController()`에서 최상단 VC를 찾도록 presentation chain을 순회하는 방식으로 수정했다. SwiftUI의 presentation 계층 구조를 이해하는 계기가 됐다.
+- **UIActivityViewController 중복 present 오류**: sheet가 열린 상태에서 공유 버튼을 탭하면 "already presenting" 에러가 발생했다. `rootViewController()`에서 최상단 VC를 찾도록 presentation chain을 순회하는 방식으로 수정했다. SwiftUI의 presentation 계층 구조를 이해하는 계기가 됐다.

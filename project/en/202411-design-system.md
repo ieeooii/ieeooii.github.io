@@ -19,7 +19,7 @@ gradient: linear-gradient(135deg, #fce7f3, #ede9fe)
 
 Built and evolved the design system across four phases. Phase 1 (2021.06 ~ 2022.08) resolved UX inconsistency and bundle size issues from duplicate components, achieving 82% bundle size reduction. This was followed by CLOSET service-specific component additions (2022.03 ~ 2022.12), company-wide design system v1 common component proposal and design (2022.07 ~ 2024.11), and design system v2 construction (2023.07 ~ 2023.12) achieving a Lighthouse score of 95.
 
-## Key Implementations — Bundle Optimization and Foundation Design
+## Key Implementations - Bundle Optimization and Foundation Design
 
 ### Bundle Optimization
 
@@ -29,7 +29,7 @@ Built and evolved the design system across four phases. Phase 1 (2021.06 ~ 2022.
 
   1. **Tree-shaking enablement**: Switched Rollup to named exports and declared `"sideEffects": false` so only actually imported components are included in the final bundle. Converted from CJS to ESM format enabling bundlers to statically analyze usage.
 
-  2. **Duplicate bundle removal**: Added React, ReactDOM, Emotion, and other dependencies that host applications necessarily possess to Rollup externals and moved them to `peerDependencies`. Improved the structure so installing applications share a single instance. Emotion specifically was critical for functional stability since having two or more instances causes CSS-in-JS style conflicts.
+  2. **Duplicate bundle removal**: Added React, ReactDOM, Emotion, and other dependencies that host applications already have installed to Rollup externals and moved them to `peerDependencies`. Improved the structure so installing applications share a single instance. Emotion specifically was critical for functional stability since having two or more instances causes CSS-in-JS style conflicts.
 
   3. **Measurement-based optimization**: Visualized pre/post bundle composition with bundle analyzer to identify unnecessarily included modules and verify reduction figures.
 
@@ -42,11 +42,11 @@ Built and evolved the design system across four phases. Phase 1 (2021.06 ~ 2022.
 
 - **Problem**: The initial design system had styles tightly coupled to components, requiring component duplication or endless props addition to accommodate subtly different design requirements per service. This increased maintenance complexity and made APIs unstable.
 
-- **Solve**: Combined two patterns to achieve both extensibility and consistency.
+- **Solve**: Combined three patterns to achieve both extensibility and consistency.
 
   1. **Headless components**: Designed to handle only state logic and accessibility (ARIA), with styles injected externally. Each service can freely customize visual presentation via CSS-in-JS `css` prop or `styled`.
 
-  2. **Compound Component pattern**: For example, `<Select>`, `<Select.Option>`, `<Select.Group>` — parent-child components share internal state through Context, allowing component consumers to directly control layout and composition while state synchronization happens automatically.
+  2. **Compound Component pattern**: For example, `<Select>`, `<Select.Option>`, `<Select.Group>` - parent-child components share internal state through Context, allowing component consumers to directly control layout and composition while state synchronization happens automatically.
 
   3. **Controlled / Uncontrolled unified interface**: Form-related components automatically branch between controlled/uncontrolled mode internally based on `value` prop presence, maintaining a single API for simple uncontrolled usage and complex controlled form usage.
 
@@ -66,13 +66,13 @@ Built and evolved the design system across four phases. Phase 1 (2021.06 ~ 2022.
 
 - **Result**: Reduced component spec inconsistency between design and development. Story writing process discovered edge cases in advance.
 
-## Key Implementations — Service-Specific Components
+## Key Implementations - Service-Specific Components
 
 ### Tooltip / TooltipMenu
 
 - **Problem**: Tooltips were needed across the service, but each component was directly using tooltip libraries or implementing them differently. The library used (`@tippyjs/react`) had a limitation where `visible` prop and `trigger` prop couldn't be used simultaneously.
 
-- **Solve**: Designed the base layer (`BaseTooltip`) first, then implemented two variants on top — standard tooltip and menu-style tooltip. Internally auto-branched between controlled/uncontrolled mode based on `visible` prop presence to work around the library limitation. Exposed service-relevant options (fixed position, shadow, z-index) as props and wrote Storybook documentation alongside.
+- **Solve**: Designed the base layer (`BaseTooltip`) first, then implemented two variants on top - standard tooltip and menu-style tooltip. Internally auto-branched between controlled/uncontrolled mode based on `visible` prop presence to work around the library limitation. Exposed service-relevant options (fixed position, shadow, z-index) as props and wrote Storybook documentation alongside.
 
 - **Result**: Consistent Tooltip UX across the entire service; eliminated duplicate direct library usage.
 
@@ -96,7 +96,7 @@ Built and evolved the design system across four phases. Phase 1 (2021.06 ~ 2022.
 
 Added service domain-specific icons (line sheet, colorway, order change, sort, copy, QR, etc.) to the design system. Converted SVGs to React components controllable via `size` and `color` props, removing image file dependencies.
 
-## Key Implementations — Common Components
+## Key Implementations - Common Components
 
 ### Skeleton Component
 
@@ -126,11 +126,11 @@ A self-proposed initiative based on the judgment that showing blank screens or s
 
 - **Problem**: Image rendering and icon rendering logic were mixed in a single Thumbnail component, making maintenance difficult. In virtual window implementations, images outside the viewport were immediately loaded, causing unnecessary network requests.
 
-- **Solve**: Split the single component into three role-based components — external URL image handler, SVG icon handler, branching logic handler. Added a `lazyLoad` prop to enable loading images only on viewport entry in virtual window environments. Reused existing lazy load hooks for feature extension without duplicate implementation.
+- **Solve**: Split the single component into three role-based components - external URL image handler, SVG icon handler, branching logic handler. Added a `lazyLoad` prop to enable loading images only on viewport entry in virtual window environments. Reused existing lazy load hooks for feature extension without duplicate implementation.
 
-- **Result**: Each internal component can be modified independently. Unnecessary image loads eliminated for network performance improvement.
+- **Result**: Each internal component can be modified independently. Eliminated unnecessary image loads, reducing network requests.
 
-### ConfigProvider — Design System Internationalization Support
+### ConfigProvider - Design System Internationalization Support
 
 - **Problem**: Internal component text (button labels, empty state messages, etc.) was hardcoded, making multilingual service application impossible. Embedding an i18n library directly in the design system risked version conflicts with each app's dependencies.
 
@@ -146,7 +146,7 @@ A self-proposed initiative based on the judgment that showing blank screens or s
 
 - **Result**: Brand expression consistency including dark mode secured. No need for per-service image file management.
 
-## Key Implementations — Design System v2
+## Key Implementations - Design System v2
 
 Fully redesigned the design system for the v3 renewal project. Focused on improving API consistency and extensibility based on v1 component design experience.
 
@@ -156,7 +156,7 @@ Fully redesigned the design system for the v3 renewal project. Focused on improv
 
 - **Problem**: Badges were scattered across different component names and props structures by position and content type, causing confusion about which component to modify when designers requested new badge types.
 
-- **Solve**: Implemented six variants (Dot / Icon / Image / Counter / Label / Marker) under the `Badge` namespace with unified naming conventions and props interfaces. Each variant inherits a common base layer sharing position and size tokens.
+- **Solve**: Implemented six variants (Dot / Icon / Image / Counter / Label / Marker) under the `Badge` namespace with unified naming conventions and props interfaces. Each variant is composed from a common base layer, sharing position and size tokens.
 
 - **Result**: Reduced designer-developer communication cost. Pattern reusable when adding new badge types.
 
@@ -170,7 +170,7 @@ Fully redesigned the design system for the v3 renewal project. Focused on improv
 
 ### Dropdown Icon Rotation and Selection State Synchronization Bug
 
-- **Problem**: Two simultaneous bugs — the arrow icon rotation direction wasn't inverted in dropdown open state, and changing the selection index state externally didn't synchronize with the dropdown's internal selection state.
+- **Problem**: Two simultaneous bugs - the arrow icon rotation direction wasn't inverted in dropdown open state, and changing the selection index state externally didn't synchronize with the dropdown's internal selection state.
 
 - **Solve**: Directly linked the icon rotation CSS `transform` condition to the open state, and fixed the selection index to work correctly in both controlled mode (external state priority) and uncontrolled mode (internal state usage).
 
@@ -180,8 +180,8 @@ Fully redesigned the design system for the v3 renewal project. Focused on improv
 
 - **Branch strategy limitations**: Configured with 3 stages (stable, release, develop), but as component count grew to 40-50, frequent conflicts occurred from multiple component work on a single develop branch. Per-component independent branches with feature flags would have been more conducive to parallel work and local testing.
 
-- **API design is as important as implementation**: Through repeated component work, I learned that "API design for component consumers" is as important as internal implementation. Designs like `ConfigProvider` that secure extensibility while avoiding dependency conflicts minimize subsequent language or feature addition costs when the right abstraction level is established early. Conversely, I also experienced that over-abstraction from early optimization causes APIs to become complicated when they don't match actual usage patterns.
+- **API design is as important as implementation**: Through repeated component work, I learned that "API design for component consumers" is as important as internal implementation. Designs like `ConfigProvider` that secure extensibility while avoiding dependency conflicts minimize subsequent language or feature addition costs when the right abstraction level is established early. Conversely, I also experienced that premature over-abstraction causes APIs to become complicated when they don't match actual usage patterns.
 
-- **Base abstraction level determination**: There were many team discussions early in component design about how far to set the Base layer. I learned that collecting actual service usage patterns first and extracting commonalities in reverse is more practical than top-down abstraction.
+- **Base abstraction level determination**: There were many team discussions early in component design about how far to set the Base layer. I learned that collecting actual service usage patterns first and extracting commonalities bottom-up is more practical than top-down abstraction.
 
 - **Storybook's dual effect**: Introduced as a documentation tool, but the process of writing Stories itself served as a testing role that discovered component edge cases and props API design flaws in advance. Including Storybook writing as a required step in the component development workflow contributed to long-term quality improvement as documentation became a design verification tool.

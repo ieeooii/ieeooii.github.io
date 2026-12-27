@@ -17,7 +17,7 @@ gradient: linear-gradient(135deg, #f0f0e8, #d8d8c0)
 
 ## Overview
 
-A Score/Rating feature for evaluating 3D garment content quality with star ratings and scores. Supports fashion MDs in quantitatively recording content completeness and sharing quality criteria in team review workflows. **Permission-based access control** was the core design element — interactive editing UI for authorized users and read-only views for unauthorized users. Implemented React Query-based server state synchronization and Optimistic Update.
+A Score/Rating feature for evaluating 3D garment content quality with star ratings and scores. Supports fashion MDs in quantitatively recording content completeness and sharing quality criteria in team review workflows. **Permission-based access control** was the core design element - interactive editing UI for authorized users and read-only views for unauthorized users. Implemented React Query-based server state synchronization and Optimistic Update.
 
 <div class="img-row-2">
 
@@ -28,17 +28,17 @@ A Score/Rating feature for evaluating 3D garment content quality with star ratin
 
 ## Key Implementations
 
-### Permission-Based Dual Rendering Mode
+### Permission-Based Rendering Branches
 
-- **Problem**: The Rating UI needed to provide completely different interactions based on permission. Simply `disabled`-ing buttons is poor UX — showing unclickable elements to unauthorized users causes confusion. Meanwhile, mixing read-only and editable modes within the same component complicates conditional branching and creates side effects when only one mode needs modification.
-- **Solve**: Branched the star rating component into two rendering paths based on an edit permission prop. When editable, renders interactive UI with hover/click event bindings; when read-only, renders a pure display component with the same visual design but no event handlers. Blocked with `pointer-events: none` to also handle screen reader and keyboard accessibility. The edit button is activated only after data loading completes (`isFetched`) to block the edge case of opening a modal in an unloaded state.
+- **Problem**: The Rating UI needed to provide completely different interactions based on permission. Simply `disabled`-ing buttons is poor UX - showing unclickable elements to unauthorized users causes confusion. Meanwhile, mixing read-only and editable modes within the same component complicates conditional branching and creates side effects when only one mode needs modification.
+- **Solve**: Branched the star rating component into two rendering paths based on an edit permission prop. When editable, renders interactive UI with hover/click event bindings; when read-only, renders a pure display component with the same visual design but no event handlers. The read-only area blocks mouse interaction with `pointer-events: none`. The edit button is activated only after data loading completes (`isFetched`) to block the edge case of opening a modal in an unloaded state.
 - **Result**: Clearly differentiated UX per permission level; minimized conditional branching within components.
 
-### Optimistic Update — onMutate / onError / onSettled Cycle
+### Optimistic Update - onMutate / onError / onSettled Cycle
 
-- **Problem**: Star rating changes require immediate feedback to users, but API calls have network latency. Waiting for API responses on each click makes the UI feel laggy, while updating only client state risks data inconsistency with the server on save failure.
+- **Problem**: Star rating changes require immediate feedback to users, but API calls have network latency. Waiting for API responses on each click makes the UI feel slow to respond, while updating only client state risks data inconsistency with the server on save failure.
 - **Solve**: In the mutation's `onMutate`, immediately replaces the query cache to reflect UI before the API response. In `onError`, rolls back to the previously saved cache value and displays an error toast. In `onSettled`, calls `invalidateQueries` to re-fetch the latest server state for final synchronization. The modal maintains independent local draft state, so cancel restores original values without affecting the cache.
-- **Result**: Immediate star rating change feedback without network latency; automatic rollback on API failure guarantees data consistency.
+- **Result**: Immediate star rating change feedback regardless of network latency; automatic rollback on API failure guarantees data consistency.
 
 ### Rating UX Edge Case Handling
 
@@ -48,4 +48,4 @@ A Score/Rating feature for evaluating 3D garment content quality with star ratin
 
 ## Retrospective / Lessons Learned
 
-Optimistic Update greatly improves UX, but without careful rollback logic, data inconsistency occurs in failure cases. In this project, I fully implemented React Query's `onMutate → onError → onSettled` cycle for the first time, learning that **optimistic updates are only complete when both "success path" and "failure path" are designed together**. I also confirmed that permission-based UI branching works much better for maintainability when approached as "component mode switching" rather than "conditional processing."
+Optimistic Update greatly improves UX, but without careful rollback logic, data inconsistency occurs in failure cases. In this project, I implemented React Query's `onMutate → onError → onSettled` cycle for the first time, learning that **optimistic updates are only complete when both "success path" and "failure path" are designed together**. I also confirmed that permission-based UI branching works much better for maintainability when approached as "component mode switching" rather than "conditional processing."

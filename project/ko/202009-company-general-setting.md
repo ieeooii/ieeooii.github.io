@@ -57,7 +57,7 @@ const handleToggle = (option: ToggleOption): void => {
 
 ---
 
-### 회사 이름 변경 — 실시간 유효성 검사
+### 회사 이름 변경 - 실시간 유효성 검사
 
 - **Problem**: 회사 이름 입력 시 특수문자·금지 문자가 포함된 채 서버로 전송되면 백엔드에서 에러가 반환된다. 사용자 입장에서는 저장 버튼을 누른 뒤 실패 메시지를 받는 것보다, 입력 중에 실시간으로 피드백을 받는 것이 UX상 낫다.
 - **Solve**: 유효성 검사 유틸 함수로 입력값을 실시간 검증. 유효하지 않을 경우 입력 컴포넌트에 `helpMessage`를 전달해 인라인 오류 문구 표시. `onBlur` 시점에 유효하지 않으면 API 호출 자체를 차단. 글자 수 제한은 공통 상수로 관리해 `maxLength`에 일괄 적용. 스토어 액션에서도 값이 없거나 기존 값과 동일하면 early return해 불필요한 API 호출을 차단.
@@ -72,7 +72,7 @@ const handleToggle = (option: ToggleOption): void => {
 - **Result**: 파괴적 액션에 대한 이중 확인 플로우 구현, 모달 상태 충돌 방지
 
 ```typescript
-// 열린 모달을 단일 enum 값으로 관리 — 동시에 두 모달이 열릴 수 없음
+// 열린 모달을 단일 enum 값으로 관리 - 동시에 두 모달이 열릴 수 없음
 enum ActiveModal { CONFIRM, DELETE, ERROR }
 
 const [activeModal, setActiveModal] = useState<ActiveModal>();

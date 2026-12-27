@@ -19,20 +19,20 @@ gradient: linear-gradient(135deg, #f1f3f7, #e2e6ed)
 
 ![페이지 전환 로딩 인디케이터](/images/projects/202211-nprogress.webp)
 
-Next.js 클라이언트 사이드 라우팅 시 페이지 전환이 시작되면 화면 상단에 얇은 진행 바(progress bar)를 표시하는 nProgress를 도입했다. Next.js의 CSR(Client Side Routing)은 전통적인 full page reload 없이 페이지를 전환하기 때문에, 브라우저 기본 로딩 인디케이터가 표시되지 않는다. 이로 인해 사용자가 클릭 후 아무 반응이 없는 것처럼 느끼는 **"피드백 공백(Feedback Gap)"** 문제가 있었고, nProgress를 통해 페이지 전환 중임을 즉각적으로 전달하는 UX를 구현했다.
+Next.js 클라이언트 사이드 라우팅 시 페이지 전환이 시작되면 화면 상단에 얇은 진행 바(progress bar)를 표시하는 nProgress를 도입했다. Next.js의 클라이언트 사이드 라우팅은 전통적인 full page reload 없이 페이지를 전환하기 때문에, 브라우저 기본 로딩 인디케이터가 표시되지 않는다. 이로 인해 사용자가 클릭 후 아무 반응이 없는 것처럼 느끼는 문제가 있었고, nProgress를 통해 페이지 전환 중임을 즉각적으로 전달하는 UX를 구현했다.
 
 ## 주요 구현
 
-### Router 이벤트 바인딩 — Shallow routing 제외와 오류 시 좀비 상태 방지
+### Router 이벤트 바인딩 - Shallow routing 제외와 오류 시 진행 바 멈춤 방지
 
-- **Problem**: nProgress를 단순히 전역으로 시작/완료시키면 두 가지 문제가 발생한다. 첫째, Shallow routing(URL만 변경되고 페이지 전체를 재요청하지 않는 전환)에서도 진행 바가 표시되어 불필요한 시각적 노이즈가 생긴다. 둘째, 라우팅 오류(`routeChangeError`)가 발생했을 때 진행 바가 완료되지 않은 채 멈춰 있는 **좀비 상태**가 남는다.
+- **Problem**: nProgress를 단순히 전역으로 시작/완료시키면 두 가지 문제가 발생한다. 첫째, Shallow routing(URL만 변경되고 페이지 전체를 재요청하지 않는 전환)에서도 진행 바가 표시되어 불필요한 시각적 노이즈가 생긴다. 둘째, 라우팅 오류(`routeChangeError`)가 발생했을 때 진행 바가 완료되지 않은 채 **멈춰 있는 상태**로 남는다.
 - **Solve**: Next.js Router의 세 가지 이벤트에 nProgress를 바인딩:
   - `routeChangeStart` → `shallow` 파라미터 체크 후 shallow route 전환이면 건너뜀, 그 외엔 `NProgress.start()`
-  - `routeChangeComplete` → `NProgress.done()` — 전환 완료 시 진행 바 종료
-  - `routeChangeError` → `NProgress.done()` — 오류 발생 시에도 진행 바 반드시 종료
+  - `routeChangeComplete` → `NProgress.done()` - 전환 완료 시 진행 바 종료
+  - `routeChangeError` → `NProgress.done()` - 오류 발생 시에도 진행 바 반드시 종료
 
   `NProgress.configure({ showSpinner: false })`로 스피너를 비활성화하여 상단 진행 바만 표시.
-- **Result**: 실제 페이지 전환에서만 진행 바 표시, 라우팅 오류 시에도 좀비 상태 없음
+- **Result**: 실제 페이지 전환에서만 진행 바 표시, 라우팅 오류 시에도 진행 바가 멈춘 채 남지 않음
 
 ### 독립 컴포넌트 분리와 Emotion 테마 색상 동적 연동
 

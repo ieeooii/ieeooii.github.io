@@ -1,5 +1,5 @@
 ---
-thumbnail: /images/projects/202606-upload-flow.webp
+thumbnail: /images/projects/202607-upload-flow.webp
 gradient: linear-gradient(135deg, #e3f6f8, #bfe6ec)
 ---
 
@@ -11,7 +11,7 @@ gradient: linear-gradient(135deg, #e3f6f8, #bfe6ec)
 | 카테고리 | SaaS |
 | 서비스 | CLO-SET |
 | 기술 스택 | React, TypeScript, TanStack Query v5, Jotai, Vitest, Ladle, MSW |
-| 개발 기간 | 2026.06 ~ 2026.11 |
+| 개발 기간 | 2026.07 ~ 2026.08 |
 | 인원 | 프론트엔드 1 (설계·구현 단독) |
 | 서비스 링크 | [v2.clo-set.com](https://v2.clo-set.com) |
 
@@ -86,16 +86,16 @@ flowchart LR
 
 <div class="img-row-3">
 
-![파일 정보와 업로드 옵션](/images/projects/202606-upload-flow-folder-1.webp)
-![위치 선택 - 리스트 보기](/images/projects/202606-upload-flow-folder-2.webp)
-![에셋 타입 선택](/images/projects/202606-upload-flow-folder-4.webp)
+![파일 정보와 업로드 옵션](/images/projects/202607-upload-flow-folder-1.webp)
+![위치 선택 - 리스트 보기](/images/projects/202607-upload-flow-folder-2.webp)
+![에셋 타입 선택](/images/projects/202607-upload-flow-folder-4.webp)
 
 </div>
 
 <div class="img-row-2">
 
-![위치 선택 - 트리 보기](/images/projects/202606-upload-flow-folder-3.webp)
-![필수 정보 입력](/images/projects/202606-upload-flow-folder-5.webp)
+![위치 선택 - 트리 보기](/images/projects/202607-upload-flow-folder-3.webp)
+![필수 정보 입력](/images/projects/202607-upload-flow-folder-5.webp)
 
 </div>
 
@@ -109,8 +109,8 @@ flowchart LR
 
 <div class="img-row-2">
 
-![업로드 진행 중](/images/projects/202606-upload-flow-folder-6-uploading.webp)
-![업로드 완료](/images/projects/202606-upload-flow-folder-6-complete.webp)
+![업로드 진행 중](/images/projects/202607-upload-flow-folder-6-uploading.webp)
+![업로드 완료](/images/projects/202607-upload-flow-folder-6-complete.webp)
 
 </div>
 
@@ -124,16 +124,16 @@ flowchart LR
 
 <div class="img-row-1">
 
-![폴더의 업로드 메뉴](/images/projects/202606-upload-flow-folder-0-dropdown.webp)
+![폴더의 업로드 메뉴](/images/projects/202607-upload-flow-folder-0-dropdown.webp)
 
 </div>
 
 <div class="img-row-2">
 
-![턴테이블 이미지 업로드](/images/projects/202606-upload-flow-folder-7-turntable.webp)
-![빈 에셋 만들기 - 위치 선택](/images/projects/202606-upload-flow-folder-8-blank.webp)
-![시즌에서 업로드 - 폴더 선택](/images/projects/202606-upload-flow-season-1.webp)
-![라이브러리 - 신규 에셋 개발 요청](/images/projects/202606-upload-flow-library-1-request.webp)
+![턴테이블 이미지 업로드](/images/projects/202607-upload-flow-folder-7-turntable.webp)
+![빈 에셋 만들기 - 위치 선택](/images/projects/202607-upload-flow-folder-8-blank.webp)
+![시즌에서 업로드 - 폴더 선택](/images/projects/202607-upload-flow-season-1.webp)
+![라이브러리 - 신규 에셋 개발 요청](/images/projects/202607-upload-flow-library-1-request.webp)
 
 </div>
 

@@ -31,7 +31,7 @@ Designed and implemented a priority-based banner queue system to handle situatio
 
 ### groupId Scope Key + Expiration-Based localStorage for Banner Dismissal State Isolation
 
-- **Problem**: Constructing localStorage keys with only banner type (without group ID) caused banners dismissed in Group A to appear dismissed in Group B as well (users can belong to multiple groups). Also, an edge case where the `value` key was missing from localStorage data was not handled, causing a hotfix immediately after deployment.
+- **Problem**: Constructing localStorage keys with only banner type (without group ID) caused banners dismissed in Group A to appear dismissed in Group B as well (users can belong to multiple groups). Also, an edge case where the `value` key was missing from localStorage data was addressed with a hotfix right after deployment.
 - **Solve**: Included group ID in localStorage keys for independent keys per group. Added defensive code to check for required field existence before expiration checking. Extracted expiration check logic into a separate utility.
 - **Result**: Independent banner dismissal state per group; localStorage parsing edge cases defended.
 
@@ -49,4 +49,4 @@ Designed and implemented a priority-based banner queue system to handle situatio
 
 ## Retrospective / Lessons Learned
 
-The post-deployment hotfix occurred because the required field absence in localStorage stored data was not handled. I learned firsthand that client storage must always be parsed defensively under the premise that "data might not exist, and the format might be wrong." After this, I developed a habit of always adding type checks and existence verification first when accessing localStorage code.
+The post-deployment hotfix covered the case where required fields were missing from data stored in localStorage. I learned firsthand that client storage must always be parsed defensively under the premise that "data might not exist, and the format might be wrong." After this, I developed a habit of always adding type checks and existence verification first when accessing localStorage code.

@@ -19,20 +19,20 @@ gradient: linear-gradient(135deg, #f1f3f7, #e2e6ed)
 
 ![Page Transition Loading Indicator](/images/projects/202211-nprogress.webp)
 
-Introduced nProgress to display a thin progress bar at the top of the screen when Next.js client-side routing begins a page transition. Next.js CSR (Client Side Routing) transitions pages without a traditional full page reload, so the browser's default loading indicator does not appear. This created a **"Feedback Gap"** where users felt nothing was happening after clicking — nProgress was implemented to immediately communicate that a page transition is in progress.
+Introduced nProgress to display a thin progress bar at the top of the screen when Next.js client-side routing begins a page transition. Next.js client-side routing transitions pages without a traditional full page reload, so the browser's default loading indicator does not appear. This created a gap where users felt nothing was happening after clicking - nProgress was implemented to immediately communicate that a page transition is in progress.
 
 ## Key Implementations
 
-### Router Event Binding — Shallow Routing Exclusion and Zombie State Prevention on Error
+### Router Event Binding - Shallow Routing Exclusion and Preventing a Stuck Progress Bar on Error
 
-- **Problem**: Simply starting/completing nProgress globally causes two problems. First, Shallow routing (transitions where only the URL changes without re-requesting the entire page) also triggers the progress bar, creating unnecessary visual noise. Second, when a routing error (`routeChangeError`) occurs, the progress bar gets stuck incomplete — a **zombie state**.
+- **Problem**: Simply starting/completing nProgress globally causes two problems. First, Shallow routing (transitions where only the URL changes without re-requesting the entire page) also triggers the progress bar, creating unnecessary visual noise. Second, when a routing error (`routeChangeError`) occurs, the progress bar is left **stuck incomplete**.
 - **Solve**: Bound nProgress to three Next.js Router events:
   - `routeChangeStart` → checks `shallow` parameter; skips if shallow route transition, otherwise calls `NProgress.start()`
-  - `routeChangeComplete` → `NProgress.done()` — end progress bar when transition completes
-  - `routeChangeError` → `NProgress.done()` — ensure progress bar ends even on error
+  - `routeChangeComplete` → `NProgress.done()` - end progress bar when transition completes
+  - `routeChangeError` → `NProgress.done()` - ensure progress bar ends even on error
 
   Configured `NProgress.configure({ showSpinner: false })` to disable the spinner, showing only the top progress bar.
-- **Result**: Progress bar displayed only on actual page transitions; no zombie state on routing errors.
+- **Result**: Progress bar displayed only on actual page transitions; the progress bar no longer gets stuck on routing errors.
 
 ### Independent Component Separation and Emotion Theme Color Dynamic Integration
 

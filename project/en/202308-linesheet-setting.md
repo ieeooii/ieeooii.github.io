@@ -3,7 +3,7 @@ thumbnail: /images/projects/202408-linesheet-setting-status.webp
 gradient: linear-gradient(135deg, #e8eaf0, #c8ccd8)
 ---
 
-# Line Sheet Settings — Master Data Management
+# Line Sheet Settings - Master Data Management
 
 | Field | Details |
 |-------|---------|
@@ -21,11 +21,11 @@ A settings page where fashion brand administrators register, edit, delete, and r
 
 <div class="img-row-2">
 
-![Line Sheet Settings — Status](/images/projects/202408-linesheet-setting-status.webp)
-![Line Sheet Settings — Customer Type](/images/projects/202408-linesheet-setting-customer-type.webp)
-![Line Sheet Settings — Sales Channel](/images/projects/202408-linesheet-setting-sales-channel.webp)
-![Line Sheet Settings — Store Type](/images/projects/202408-linesheet-setting-store-type.webp)
-![Line Sheet Settings — Colorway](/images/projects/202408-linesheet-setting-colorway.webp)
+![Line Sheet Settings - Status](/images/projects/202408-linesheet-setting-status.webp)
+![Line Sheet Settings - Customer Type](/images/projects/202408-linesheet-setting-customer-type.webp)
+![Line Sheet Settings - Sales Channel](/images/projects/202408-linesheet-setting-sales-channel.webp)
+![Line Sheet Settings - Store Type](/images/projects/202408-linesheet-setting-store-type.webp)
+![Line Sheet Settings - Colorway](/images/projects/202408-linesheet-setting-colorway.webp)
 
 </div>
 
@@ -34,12 +34,12 @@ A settings page where fashion brand administrators register, edit, delete, and r
 ### SegmentControl + next/dynamic Lazy Loading Structure
 
 - **Problem**: The 4 setting types (Status / Customer Type / Sales Channel / Store Type) have nearly identical UI and behavior, but each uses different API endpoints and store sub-modules. Statically importing all 4 at once would include unnecessary code in the initial bundle and initialize data for tabs the user hasn't accessed.
-- **Solve**: Dynamically imported each tab component (`StatusSetting`, `CustomerTypeSetting`, `SalesChannelSetting`, `StoreTypeSetting`) via `next/dynamic`. Only the relevant chunk loads at tab switch time. Tab configuration declared as a `segments` array — each item includes `value`, `label`, `setInitData` (initialization function), and `component` (dynamic component). `SettingCircleSpinner` calls `setInitData` based on `deps` (tab switch timing), automatically initializing the corresponding domain data on tab switch.
+- **Solve**: Dynamically imported each tab component (`StatusSetting`, `CustomerTypeSetting`, `SalesChannelSetting`, `StoreTypeSetting`) via `next/dynamic`. Only the relevant chunk loads at tab switch time. Tab configuration declared as a `segments` array - each item includes `value`, `label`, `setInitData` (initialization function), and `component` (dynamic component). `SettingCircleSpinner` calls `setInitData` based on `deps` (tab switch timing), automatically initializing the corresponding domain data on tab switch.
 - **Result**: Only the currently selected tab's code and data are loaded; initial bundle size optimized.
 
 ### Shared Drag and Drop Setting Component Reuse
 
-- Reused the `SettingDraggableLayout` / `SettingDraggableItem` common components — built for Workflow / Range Plan settings — across all 4 types.
+- Reused the `SettingDraggableLayout` / `SettingDraggableItem` common components - built for Workflow / Range Plan settings - across all 4 types.
 - Each domain component (StatusSetting, etc.) only needs to inject data and CRUD handlers; the common component handles drag and drop logic, item rendering, and order change API integration.
 - New setting types can immediately reuse the common layout component when added.
 
@@ -51,4 +51,4 @@ A settings page where fashion brand administrators register, edit, delete, and r
 
 ## Retrospective / Lessons Learned
 
-The fact that all 4 types share the same structure naturally led to "building the common component first and having each domain layer on top." When the structure was complete — where a single `segments` array declaration connects the SegmentControl UI, dynamic component loading, and tab-switch data initialization — I got a real feel for the **advantages of data-driven design**. Adding a new type works simply by adding one item to the array.
+The fact that all 4 types share the same structure naturally led to "building the common component first and building each domain on top of it." When the structure was complete - where a single `segments` array declaration connects the SegmentControl UI, dynamic component loading, and tab-switch data initialization - I got a real feel for the **advantages of data-driven design**. Adding a new type works simply by adding one item to the array.

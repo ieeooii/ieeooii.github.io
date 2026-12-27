@@ -23,22 +23,22 @@ Developed the full Move UI for relocating 3D clothing content files to other sto
 
 ## Key Implementations
 
-### Modal Chain Orchestration — Independent Step Components with a Single Controller
+### Modal Chain Orchestration - Independent Step Components with a Single Controller
 
-- **Problem**: Moving items wasn't a simple "confirm button click" — it required three distinct steps: (1) browsing and selecting the destination space, (2) confirming the move result (an irreversible action), and (3) navigating directly to the moved location after completion. Putting all three steps in a single modal component would tangle state and UI; separating each as independent modals would complicate inter-step data transfer and open/close state control.
+- **Problem**: Moving items wasn't a simple "confirm button click" - it required three distinct steps: (1) browsing and selecting the destination space, (2) confirming the move result (an irreversible action), and (3) navigating directly to the moved location after completion. Putting all three steps in a single modal component would tangle state and UI; separating each as independent modals would complicate inter-step data transfer and open/close state control.
 - **Solve**: Separated each step as an independent modal component, with a parent controller component orchestrating the overall state flow. Selected destination space data is passed between steps via React `useState`. Each step's open/close state is managed as an independent boolean state, with a dedicated common handler designed to close specific steps or all at once.
-- **Result**: Single-responsibility structure where each step component focuses only on its own role; modal state consistently cleaned up across all exit paths — complete, cancel, and error.
+- **Result**: Single-responsibility structure where each step component focuses only on its own role; modal state consistently cleaned up across all exit paths - complete, cancel, and error.
 
 ### Lazy-Loading Tree Navigation via Click-Time Fetch with Memoization
 
 - **Problem**: The storage structure has multi-level hierarchy like parent storage, child storage, and files. Loading the entire hierarchy at once in the move-target tree UI would result in slow API responses and unnecessary data loading. Spaces the user must not move to (no permissions, maximum nesting depth exceeded) also needed to be preemptively blocked in the tree.
 - **Solve**: Implemented a lazy-loading pattern that fetches child nodes via API only when a tree node is clicked to expand. Already-fetched nodes are saved in a memoization cache for immediate display on re-expansion without API re-fetch. The maximum nesting depth limit is applied at the tree rendering stage so nodes exceeding the allowed depth are non-selectable. Spaces without upload permissions are filtered at the server level during tree fetch, blocking them from appearing entirely.
-- **Result**: Fast initial load even with large hierarchies; spaces users cannot select are preemptively blocked at the tree navigation stage, reducing move failure cases at the source.
+- **Result**: Fast initial load even with large hierarchies; spaces users cannot select are preemptively blocked at the tree navigation stage, reducing move failure cases.
 
 ### Extensible Structure Design via Mapping Table-Based Move Type Branching
 
 - **Problem**: The API to call and the allowable destination types varied depending on the move target (file / parent storage / child storage). Files could only move to child storage, child storage only to parent storage, and bulk multi-select moves required yet another API. Hard-coding these branches inside components would widen the change scope whenever a new space type is added.
-- **Solve**: Defined the mapping between space types and valid destination types as a mapping table (object literal) for declarative branching logic. Separated single move / room move / multi-move into individual mutation functions, with the controller selecting the appropriate function based on type.
+- **Solve**: Defined the mapping between space types and valid destination types as a mapping table (object literal) for declarative branching logic. Separated single move / storage move / multi-move into individual mutation functions, with the controller selecting the appropriate function based on type.
 - **Result**: Extensible structure where only the mapping table needs updating when a new space type is added.
 
 ### Explicit Side Effect Delegation to Parent via Callback Props After Move Completion

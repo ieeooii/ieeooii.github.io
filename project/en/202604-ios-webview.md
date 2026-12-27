@@ -15,7 +15,7 @@ gradient: linear-gradient(135deg, #ffe4d6, #dbeafe)
 
 ## Overview
 
-A side project directly implementing the hybrid app pattern. Designed a JS ↔ Swift bridge interface from scratch and built a structure for calling native features — haptics, camera, and share sheet — through an abstracted API from the web app. The React web app is deployed automatically via S3 + CloudFront + GitHub Actions, and the iOS app is built with SwiftUI + WKWebView.
+A side project directly implementing the hybrid app pattern. Designed a JS ↔ Swift bridge interface from scratch and built a structure for calling native features - haptics, camera, and share sheet - through an abstracted API from the web app. The React web app is deployed automatically via S3 + CloudFront + GitHub Actions, and the iOS app is built with SwiftUI + WKWebView.
 
 ## Key Implementations
 
@@ -52,7 +52,7 @@ A side project directly implementing the hybrid app pattern. Designed a JS ↔ S
 <div class="img-row-3">
 
 ![Community feed WebView](/images/projects/202604-ios-webview-feed.png)
-![Write post — image attachment](/images/projects/202604-ios-webview-feed-write.png)
+![Write post - image attachment](/images/projects/202604-ios-webview-feed-write.png)
 ![Native camera/gallery picker](/images/projects/202604-ios-webview-feed-camera.png)
 
 </div>
@@ -89,7 +89,7 @@ A side project directly implementing the hybrid app pattern. Designed a JS ↔ S
 
 - **Problem**: Deploying a React SPA to S3 caused 403 errors on direct URL access or page refresh for routes like `/event/detail`, since S3 has no matching file. Additionally, the ACM SSL certificate issued in the Seoul region (ap-northeast-2) couldn't be selected in CloudFront settings at all.
 
-- **Solve**: Fixed the SPA routing issue by configuring CloudFront error pages to return `/index.html` with HTTP 200 for 403 and 404 responses — S3 doesn't understand client-side routing, so this must be handled at the CloudFront layer. For the certificate, CloudFront is a regionless global service and only accepts certificates from us-east-1, so the certificate was reissued there. S3 direct access is blocked via OAC, allowing only CloudFront.
+- **Solve**: Fixed the SPA routing issue by configuring CloudFront error pages to return `/index.html` with HTTP 200 for 403 and 404 responses - S3 doesn't understand client-side routing, so this must be handled at the CloudFront layer. For the certificate, CloudFront is a regionless global service and only accepts certificates from us-east-1, so the certificate was reissued there. S3 direct access is blocked via OAC, allowing only CloudFront.
 
 - **Result**: PR merge → `pnpm build` → S3 upload → CloudFront cache invalidation, fully automated. Custom domain (`study-ios-web-view.ieeooii.com`) served over HTTPS.
 
@@ -97,4 +97,4 @@ A side project directly implementing the hybrid app pattern. Designed a JS ↔ S
 
 - **Bridge design decisions**: Started with a `WebViewBridge` class, then switched to an object literal since there was no state or instance needed. This clarified a useful rule: classes are for when you need state and instances; plain function collections are cleaner as object literals.
 - **WebView touch delay**: Buttons in a WKWebView embedded inside a native ScrollView responded slowly to taps. Fixed on the Swift side with `webView.scrollView.delaysContentTouches = false`, and removed the 300ms tap delay on the CSS side with `touch-action: manipulation`. A reminder that both layers need to be considered.
-- **UIActivityViewController conflict**: Tapping the share button while a sheet was already open caused an "already presenting" error. Fixed by traversing the presentation chain in `rootViewController()` to find the topmost view controller. A good lesson in how SwiftUI's presentation hierarchy works.
+- **UIActivityViewController double-presentation error**: Tapping the share button while a sheet was already open caused an "already presenting" error. Fixed by traversing the presentation chain in `rootViewController()` to find the topmost view controller. A good lesson in how SwiftUI's presentation hierarchy works.

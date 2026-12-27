@@ -30,13 +30,13 @@ Developed two types of comment systems simultaneously as collaboration features.
 
 ## Key Implementations
 
-### Annotation Pin Coordinate Normalization — 3-Step Coordinate Transformation
+### Annotation Pin Coordinate Normalization - 3-Step Coordinate Transformation
 
 - **Problem**: The 3D viewer's rendering area changes dynamically based on container size and image scale. Saving raw mouse click coordinates would cause pin positions to shift when viewport size changes, and pins wouldn't point to the same location on other users' screens.
 - **Solve**: Designed a three-step coordinate transformation structure. (1) Convert mouse event client coordinates to canvas-relative coordinates by subtracting the viewer container offset. (2) Track viewport scale offset as a MobX observable to reactively respond to viewport size changes. (3) Divide canvas coordinates by scale to convert to normalized Model Space coordinates before saving to the server. During rendering, the reverse transformation calculates screen coordinates for the current viewport. The coordinate transformation functions were passed through the component tree via props, managing transformation logic from a single point.
 - **Result**: Pins always point to the same 3D garment position regardless of viewport size or scale changes. No pin position inconsistencies between users.
 
-### Annotation Cross-Version Copy — MobX Nested Observables
+### Annotation Cross-Version Copy - MobX Nested Observables
 
 - **Problem**: A feature was needed to copy annotations from a previous version to a specific version. The copy modal required reactive management of checkbox states for version-specific annotation lists, but MobX doesn't observe nested field changes within array objects by default, causing checkbox state changes not to reflect in the UI.
 - **Solve**: Explicitly wrapped the annotation arrays within each version entry with `observable()` to create nested observable arrays. Declared derived state using `@computed` to filter only selected items, so derived state automatically updates on selection changes. Assigned sequence numbers to selected items and renumbered the entire selection list on each select/deselect to maintain display order consistency. Wrote behavior-driven tests with Enzyme to verify the copy flow. After copy completion, newly created pins were visually highlighted with a flash effect.
@@ -68,4 +68,4 @@ Developed two types of comment systems simultaneously as collaboration features.
 
 ## Retrospective / Lessons Learned
 
-The editor component is an area with rich UX requirements and abundant edge cases. In particular, this project helped me clearly understand that "event delegation and `stopPropagation` work in opposite directions." Event delegation leverages bubbling while `stopPropagation` breaks it, so when using both patterns together, you must determine at the component hierarchy design stage which level should break the chain.
+The editor component is an area with many UX requirements and edge cases. In particular, this project helped me clearly understand that "event delegation and `stopPropagation` work in opposite directions." Event delegation leverages bubbling while `stopPropagation` breaks it, so when using both patterns together, you must determine at the component hierarchy design stage which level should break the chain.

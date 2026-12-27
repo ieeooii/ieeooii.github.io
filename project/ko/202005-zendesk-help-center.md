@@ -3,7 +3,7 @@ thumbnail: /images/projects/202003-zendesk-helpcenter.webp
 gradient: linear-gradient(135deg, #d8d8d8, #b0b0b0)
 ---
 
-# 고객 지원 헬프센터 구축 — 서드파티 CMS 커스텀 테마 개발
+# 고객 지원 헬프센터 구축 - 서드파티 CMS 커스텀 테마 개발
 
 | 항목 | 내용 |
 |------|------|
@@ -26,7 +26,7 @@ CLO-SET의 글로벌 고객을 위한 셀프서비스 헬프센터를 Zendesk Gu
 ### Handlebars 템플릿 직접 수정으로 브랜드 통일된 헬프센터 구현
 - **Problem**: Zendesk 기본 테마는 제네릭한 디자인으로 CLO-SET의 브랜드 아이덴티티(다크 헤더, 티파니 그린 계열 포인트 컬러, 3D 패션 이미지 배경)를 표현하기 어려웠다. 또한 Zendesk Guide의 Handlebars 기반 템플릿 구조와 CSS 변수 커스터마이징 범위를 사전에 파악해야 했다.
 - **Solve**: Zendesk Guide Theming API의 `manifest.json`을 통해 커스터마이징 가능한 변수(색상·폰트·레이아웃)를 정의하고, Handlebars 템플릿(`home_page.hbs`, `article_page.hbs` 등)을 직접 수정하여 히어로 영역에 배경 이미지와 검색바를 배치했다. CLO-SET 로고, 브랜드 컬러(시안 계열), 다크 네비게이션 바를 적용해 서비스 UI와 일관된 경험을 구현.
-- **Result**: CLO-SET 브랜드와 통일된 헬프센터 완성. 고객이 별도 문의 없이 도움말을 탐색할 수 있는 self-service 채널 구축
+- **Result**: CLO-SET 브랜드와 통일된 헬프센터 완성. 고객이 별도 문의 없이 도움말을 탐색할 수 있는 셀프서비스 채널 구축
 
 ### CSS Grid · Handlebars 헬퍼로 콘텐츠 탐색 구조 설계
 - **Problem**: Getting Started · Feature Manual · CLO-SET News · FAQ 등 다양한 성격의 콘텐츠를 하나의 헬프센터에서 일관성 있게 탐색할 수 있도록 카테고리 계층 구조를 설계해야 했다. Zendesk의 카테고리 → 섹션 → 아티클 3단계 구조를 서비스 콘텐츠에 맞게 매핑하는 작업이 필요했다.

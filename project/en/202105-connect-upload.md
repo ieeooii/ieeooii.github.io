@@ -3,7 +3,7 @@ thumbnail: /images/projects/202011-connect-upload-step0.webp
 gradient: linear-gradient(135deg, #c8d8f8, #a0b8f0)
 ---
 
-# Open Market Launch — Product Registration Feature
+# Open Market Launch - Product Registration Feature
 
 | Field | Details |
 |------|------|
@@ -47,20 +47,20 @@ Fully designed and developed the new upload page for CONNECT, a global digital g
 ### Client-Side Pre-Validation to Block Invalid 3D File Server Transmission
 
 - **Problem**: 3D garment files are proprietary binary formats. Without client-side pre-validation at file selection for format issues, version compatibility, and duplicate registration, invalid files would be transmitted to the server, incurring unnecessary API costs and user wait time.
-- **Solve**: Directly parsed file binaries to extract internal metadata (material structure, avatar compatibility, creation date, etc.). On parse failure (old version files, corrupted files), immediately stopped via Saga `cancel` effect to block subsequent API requests. Differentiated duplicate registration validation by file type — garment files allow re-registration of the same file while other types enforce duplicate checks. Avatar files auto-set category initial values by looking up a predefined preset map based on parsed identifiers. On file replacement in edit mode, distinguished change-not-allowed vs. extension mismatch by server response code to show different error messages. Separated FormData construction for new registration and edit mode, optimizing to send only newly added files during edits.
+- **Solve**: Directly parsed file binaries to extract internal metadata (material structure, avatar compatibility, creation date, etc.). On parse failure (old version files, corrupted files), immediately stopped via Saga `cancel` effect to block subsequent API requests. Applied duplicate registration validation differently by file type - garment files allow re-registration of the same file while other types enforce duplicate checks. Avatar files auto-set category initial values by looking up a predefined preset map based on parsed identifiers. On file replacement in edit mode, distinguished change-not-allowed vs. extension mismatch by server response code to show different error messages. Separated FormData construction for new registration and edit mode, optimizing to send only newly added files during edits.
 - **Result**: Invalid file server transmission blocked; avatar category auto-setting reduces user input steps; unnecessary file re-transmission prevented during edits.
 
 ### Category Selection State Management via Type-Specific Selection Rule Mapping
 
-- **Problem**: Categories are divided into 5 types — Garment, Fabric, Trim, Avatar, Scene — each with different maximum selection counts, mutual exclusion rules, and submission inclusion rules, making it difficult to design consistent processing logic.
+- **Problem**: Categories are divided into 5 types - Garment, Fabric, Trim, Avatar, Scene - each with different maximum selection counts, mutual exclusion rules, and submission inclusion rules, making it difficult to design consistent processing logic.
 - **Solve**: Managed type-specific selection limits uniformly via a selection upper-bound map keyed by category type. Garment's Single/Outfits mutual exclusion was implemented in the reducer. Avatar's Motion/Pose intermediate nodes are used only for UI display and excluded from submission values via a derived state separated as a selector. Added defensive logic to remove duplicate IDs before FormData assembly.
 - **Result**: Type-specific selection rules managed declaratively via map; submission logic and UI logic separated.
 
-### Behavior-Driven Testing with RTL for Upload Flow Regression Prevention
+### User-Behavior-Based Testing with RTL for Upload Flow Regression Prevention
 
 - **Problem**: As upload is a core service feature, the entire flow including file attachment, drag-and-drop, category changes, and price options needed verification, but there was zero test code, creating high regression bug risk.
 - **Solve**: Wrote approximately 80 tests with Jest + React Testing Library, incrementally covering component-level and flow scenarios. Organized queries based on `data-testid` and unified to the latest RTL patterns using the `screen` API.
-- **Result**: Behavior-driven test code written; achieved 70% test coverage.
+- **Result**: User-behavior-based test code written; achieved 70% test coverage.
 
 ## Retrospective / Lessons Learned
 

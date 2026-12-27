@@ -3,7 +3,7 @@ thumbnail: /images/projects/202003-zendesk-helpcenter.webp
 gradient: linear-gradient(135deg, #d8d8d8, #b0b0b0)
 ---
 
-# Customer Support Help Center Build — Third-Party CMS Custom Theme Development
+# Customer Support Help Center Build - Third-Party CMS Custom Theme Development
 
 | Field | Details |
 |-------|---------|
@@ -29,7 +29,7 @@ Built a self-service help center for CLO-SET's global customers on Zendesk Guide
 - **Result**: Completed a help center unified with CLO-SET branding. Established a self-service channel where customers can browse help content without separate inquiries.
 
 ### Content Navigation Structure Design with CSS Grid and Handlebars Helpers
-- **Problem**: Diverse content types — Getting Started, Feature Manual, CLO-SET News, FAQ — needed to be navigated consistently within a single help center. Mapping Zendesk's three-tier category, section, and article structure to service content was required.
+- **Problem**: Diverse content types - Getting Started, Feature Manual, CLO-SET News, FAQ - needed to be navigated consistently within a single help center. Mapping Zendesk's three-tier category, section, and article structure to service content was required.
 - **Solve**: Divided into 4 top-level categories by purpose and implemented a home layout with description text and SEE MORE entry points on each category card, using Handlebars custom helpers and CSS Grid. Created a dedicated Promoted Articles area to surface key help articles directly on the home page.
 - **Result**: Completed a category structure with clear user navigation paths. Established an operating structure where the CS team can manage articles directly.
 
@@ -40,4 +40,4 @@ Built a self-service help center for CLO-SET's global customers on Zendesk Guide
 
 ## Retrospective / Lessons Learned
 
-Zendesk Guide is a platform with limited flexibility, so the key was first understanding "how far can customization go." Once the Handlebars template and manifest variable system were understood, the implementation itself wasn't much different from standard HTML/CSS work — but implementing design intent within platform constraints was a different kind of problem-solving from typical web development. This taught me that delivering a consistent brand experience from the service UI all the way to the help center directly impacts customer trust, and that the UI/UX of support channels is also part of the product.
+Zendesk Guide is a platform with limited flexibility, so the key was first understanding "how far can customization go." Once the Handlebars template and manifest variable system were understood, the implementation itself wasn't much different from standard HTML/CSS work - but implementing design intent within platform constraints was a different kind of problem-solving from typical web development. This taught me that delivering a consistent brand experience from the service UI all the way to the help center directly impacts customer trust, and that the UI/UX of support channels is also part of the product.
